@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
      SCROLL REVEAL
   ================================================ */
   const revealEls = document.querySelectorAll(
-    '.svc-card, .galeria__item, .contacto__info, .contacto__form-wrap, .sobre__visual, .sobre__content, .tp-box, .testi-card'
+    '.svc-card, .galeria__item, .contacto__info, .contacto__form-wrap, .sobre__visual, .sobre__content, .tp-box, .testi-card, .faq__item'
   );
 
   revealEls.forEach(el => {
@@ -442,12 +442,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const delay = entry.target.closest('.cards-grid')
-          ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 0.12
+        // Entrada escalonada en grillas (planes) y en la lista de preguntas
+        const enLista = entry.target.closest('.cards-grid, .faq__list');
+        const paso = entry.target.closest('.faq__list') ? 0.08 : 0.12;
+        const delay = enLista
+          ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * paso
           : 0;
+        const el = entry.target;
         setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+          // Al terminar, se limpian los estilos en línea para que vuelvan
+          // los efectos del CSS (ej. la tarjeta que sube al pasar el mouse)
+          setTimeout(() => {
+            el.style.removeProperty('opacity');
+            el.style.removeProperty('transform');
+            el.style.removeProperty('transition');
+          }, 700);
         }, delay * 1000);
         revealObserver.unobserve(entry.target);
       }
