@@ -14,16 +14,7 @@ import { elementosATraducir } from './data.js';
   splash.id = 'sz-intro';
   splash.innerHTML = `
     <div class="sz-intro__logo">
-      <svg class="sz-intro__svg" viewBox="0 0 108 112" xmlns="http://www.w3.org/2000/svg" aria-label="SZ Tria Team">
-        <text x="27" y="90"
-              font-family="'Cormorant Garamond',Georgia,serif"
-              font-size="130" font-weight="700" font-style="italic"
-              fill="#FF44E4">Z</text>
-        <text x="5" y="80"
-              font-family="'Cormorant Garamond',Georgia,serif"
-              font-size="130" font-weight="700" font-style="italic"
-              fill="#FF44E4">S</text>
-      </svg>
+      <img class="sz-intro__svg" src="/img/sz-intro.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
       <span class="sz-intro__label">TRIA TEAM</span>
     </div>
     <div class="sz-intro__wipe"></div>
