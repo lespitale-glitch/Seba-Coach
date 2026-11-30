@@ -10,6 +10,15 @@ import { elementosATraducir } from './data.js';
    INTRO SPLASH — se ejecuta antes de DOMContentLoaded
 ================================================ */
 (function () {
+  // La intro se muestra una sola vez por visita (pestaña). Si ya se vio, se saltea.
+  let yaVista = false;
+  try { yaVista = sessionStorage.getItem('sz-intro-vista') === '1'; } catch (e) {}
+  if (yaVista) {
+    console.log('[intro] Ya vista en esta visita, se saltea');
+    document.addEventListener('DOMContentLoaded', () => document.body.classList.add('intro-done'));
+    return;
+  }
+  try { sessionStorage.setItem('sz-intro-vista', '1'); } catch (e) {}
   const splash = document.createElement('div');
   splash.id = 'sz-intro';
   splash.innerHTML = `
