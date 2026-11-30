@@ -31,6 +31,13 @@ import { elementosATraducir } from './data.js';
   document.documentElement.appendChild(splash);
 })();
 
+// === ANALYTICS ===
+// Manda un evento a Google Analytics si está cargado (si un bloqueador lo frena, no pasa nada).
+function medir(evento, datos = {}) {
+  console.log('[analytics]', evento, datos);
+  if (typeof window.gtag === 'function') window.gtag('event', evento, datos);
+}
+
 // === IDIOMA ===
 // Siempre arranca en español (el HTML está en español y Google lo indexa así).
 // El inglés se activa solo con el botón ES/EN.
@@ -405,6 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
       })
         .then(() => {
           console.log("¡FETCH EXITOSO! Google aceptó la petición."); // CONTROL 7
+          medir('generate_lead', { metodo: 'formulario', plan: (document.getElementById('objetivo') || {}).value || '' });
           btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ¡Mensaje enviado!';
           btn.style.background = '#2e7d32';
           form.reset();
@@ -491,6 +499,17 @@ document.addEventListener('DOMContentLoaded', () => {
        No cambia el idioma solo: Google sigue viendo la página en español.
     ================================================ */
   mostrarSugerenciaIngles();
+
+  /* ================================================
+       ANALYTICS: clics a WhatsApp (por plan o general)
+    ================================================ */
+  document.querySelectorAll('a[href*="wa.me/5491157463710"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const plan = a.dataset.plan || (a.classList.contains('whatsapp-float') ? 'boton-flotante' : 'general');
+      medir('contacto_whatsapp', { plan });
+      medir('generate_lead', { metodo: 'whatsapp', plan });
+    });
+  });
 
   function mostrarSugerenciaIngles() {
     const navLang = (navigator.language || 'es').toLowerCase();
