@@ -179,7 +179,7 @@
   background: var(--color-border);
 }
 
-.tp-mockup__dots span:nth-child(1) { background: rgba(255,68,228,0.4); }
+.tp-mockup__dots span:nth-child(1) { background: rgba(241,66,127,0.4); }
 .tp-mockup__dots span:nth-child(2) { background: rgba(30,91,198,0.4); }
 .tp-mockup__dots span:nth-child(3) { background: rgba(255,255,255,0.1); }
 

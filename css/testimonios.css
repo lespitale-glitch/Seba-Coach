@@ -94,13 +94,13 @@
 
 /* Card destacada */
 .testi-card--highlight {
-  border-color: rgba(255,68,228,0.2);
+  border-color: rgba(241,66,127,0.2);
   background: linear-gradient(145deg, #0f1628 0%, #111826 100%);
 }
 
 .testi-card--highlight::before { color: var(--color-pink); }
 .testi-card--highlight::after  { background: var(--color-pink); height: 100%; opacity: 0.7; }
-.testi-card--highlight:hover   { border-color: rgba(255,68,228,0.4); }
+.testi-card--highlight:hover   { border-color: rgba(241,66,127,0.4); }
 
 /* ---- Top: avatar + meta + estrellas ---- */
 .testi-card__top {
@@ -204,8 +204,8 @@
 
 /* Card highlight activa: borde rosa más fuerte */
 .testi-card--highlight.testi-card--active {
-  border-color: rgba(255,68,228,0.55) !important;
-  box-shadow: 0 16px 52px rgba(255,68,228,0.15), 0 4px 16px rgba(0,0,0,0.4) !important;
+  border-color: rgba(241,66,127,0.55) !important;
+  box-shadow: 0 16px 52px rgba(241,66,127,0.15), 0 4px 16px rgba(0,0,0,0.4) !important;
 }
 
 .testi-card--highlight.testi-card--active .testi-card__avatar {

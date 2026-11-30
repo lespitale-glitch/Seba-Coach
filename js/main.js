@@ -14,7 +14,7 @@ import { elementosATraducir } from './data.js';
   splash.id = 'sz-intro';
   splash.innerHTML = `
     <div class="sz-intro__logo">
-      <img class="sz-intro__svg" src="/img/sz-intro.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
+      <img class="sz-intro__svg" src="/img/sz-mark.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
       <span class="sz-intro__label">TRIA TEAM</span>
     </div>
     <div class="sz-intro__wipe"></div>

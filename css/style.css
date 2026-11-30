@@ -18,9 +18,9 @@
   --color-blue-dim:   rgba(30,91,198,0.18);
 
   /* Acento secundario: rosa magenta (logo SZ) */
-  --color-pink:       #FF44E4;
-  --color-pink-lt:    #ff6eec;
-  --color-pink-dim:   rgba(255,68,228,0.15);
+  --color-pink:       #F1427F;
+  --color-pink-lt:    #F5719F;
+  --color-pink-dim:   rgba(241,66,127,0.15);
 
   /* Alias para compatibilidad con clases existentes */
   --color-orange:     #1E5BC6;

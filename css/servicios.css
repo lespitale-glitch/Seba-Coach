@@ -78,7 +78,7 @@
 
 /* ---- Card premium (Variante Central de Triatlón) ---- */
 .svc-card--premium {
-  border-color: rgba(255,68,228,0.25);
+  border-color: rgba(241,66,127,0.25);
   background: linear-gradient(145deg, #0d1428 0%, #111826 100%);
 }
 
@@ -115,7 +115,7 @@
 .svc-card:hover .svc-card__icon { background: var(--color-orange); color: #fff; }
 
 .svc-card__icon--alt  { background: rgba(30,91,198,0.08); }
-.svc-card__icon--gold { background: rgba(255,68,228,0.15); border-color: rgba(255,68,228,0.35); color: var(--color-pink) !important; }
+.svc-card__icon--gold { background: rgba(241,66,127,0.15); border-color: rgba(241,66,127,0.35); color: var(--color-pink) !important; }
 
 .svc-card__tag {
   font-family: var(--font-display);

@@ -65,9 +65,9 @@
 
 /* Abierta: estado "activo" rosa, como la card destacada */
 .faq__item[open] {
-  border-color: rgba(255, 68, 228, 0.4);
+  border-color: rgba(241,66,127, 0.4);
   background: linear-gradient(145deg, #0f1628 0%, #111826 100%);
-  box-shadow: 0 16px 52px rgba(255, 68, 228, 0.12), 0 4px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 52px rgba(241,66,127, 0.12), 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 .faq__item[open]::before { height: 100%; background: var(--color-pink); }
 .faq__item[open]::after  { color: var(--color-pink); opacity: 0.08; }
