@@ -132,11 +132,21 @@
 }
 
 .faq__a a {
-  color: var(--color-pink-lt);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--t);
 }
-.faq__a a:hover { color: var(--color-white); }
+.faq__a a::after {
+  content: '↗';
+  color: var(--color-pink);
+  font-size: 0.85em;
+  margin-left: 0.15em;
+  display: inline-block;
+  transition: transform var(--t);
+}
+.faq__a a:hover { color: var(--color-pink-lt); }
+.faq__a a:hover::after { transform: translate(2px, -2px); }
 
 @media (prefers-reduced-motion: reduce) {
   .faq__item, .faq__item::before, .faq__q .bi { transition: none; }
