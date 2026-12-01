@@ -138,11 +138,16 @@
   transition: color var(--t);
 }
 .faq__a a::after {
-  content: '↗';
-  color: var(--color-pink);
-  font-size: 0.85em;
-  margin-left: 0.15em;
+  /* Flecha dibujada con SVG (el carácter ↗ en iPhone se ve como emoji) */
+  content: '';
   display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+  background-color: var(--color-pink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 2.5h9v9h-2.6V7L5 12.9 3.1 11 9 5.1H4.5z'/%3E%3C/svg%3E") no-repeat center / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 2.5h9v9h-2.6V7L5 12.9 3.1 11 9 5.1H4.5z'/%3E%3C/svg%3E") no-repeat center / contain;
   transition: transform var(--t);
 }
 .faq__a a:hover { color: var(--color-pink-lt); }
