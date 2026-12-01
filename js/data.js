@@ -71,7 +71,7 @@ export const elementosATraducir = {
     "plans.description": "Structured and personalized programs, delivered by TrainingPeaks. Each plan is a complete roadmap toward your goal.",
     "plans.ctaQuestion": "Don't know which plan fits you best?",
     "plans.ctaButton": "CONSULT ME FOR FREE",
-    "plans.faqLink": "See frequently asked questions",
+    "plans.faqLink": "FAQ",
 
     // Tarjetas de los Planes (Inglés)
 // Textos globales y copetes de los Planes en Inglés (NUEVO)
