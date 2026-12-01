@@ -282,3 +282,18 @@
   margin-right: 0.15rem;
 }
 .svc-card--premium .svc-card__price strong { color: var(--color-pink); }
+
+/* Link "Ver preguntas frecuentes" junto al CTA secundario */
+.servicios__faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-pink-lt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--t);
+}
+.servicios__faq-link:hover { color: var(--color-white); }
