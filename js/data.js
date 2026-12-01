@@ -217,6 +217,7 @@ export const elementosATraducir = {
     "footer.navigation.plans": "Plans",
     "footer.navigation.trainingPeaks": "TrainingPeaks",
     "footer.navigation.testimonials": "Testimonials",
+    "footer.navigation.faq": "FAQ",
     "footer.navigation.contact": "Contact",
     "footer.plans.title": "PLANS",
     "footer.plans.swimming": "Swimming Technical Plan",
