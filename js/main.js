@@ -21,32 +21,10 @@ import { elementosATraducir } from './data.js';
   try { sessionStorage.setItem('sz-intro-vista', '1'); } catch (e) {}
   const splash = document.createElement('div');
   splash.id = 'sz-intro';
-  // Ícono de cada disciplina (fieles a la bandera del equipo), dibujados en SVG
   splash.innerHTML = `
     <div class="sz-intro__logo">
       <img class="sz-intro__svg" src="/img/sz-mark.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
-      <div class="sz-intro__iconos">
-        <svg class="sz-intro__icono" viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="84" cy="42" r="8" fill="currentColor" stroke="none"/>
-          <path d="M28 54 Q46 26 72 38"/><path d="M14 58 Q44 50 74 52"/>
-          <path d="M10 70 Q26 63 42 69 T74 68 T96 65"/>
-        </svg>
-        <svg class="sz-intro__icono" viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="24" cy="64" r="17" stroke-width="5.5"/><circle cx="78" cy="64" r="17" stroke-width="5.5"/>
-          <circle cx="68" cy="14" r="8" fill="currentColor" stroke="none"/>
-          <path d="M38 38 L60 28 L72 42"/><path d="M38 38 L54 48 L48 62"/>
-          <path d="M38 38 L24 64 L48 62" stroke-width="4.5"/><path d="M72 42 L78 64" stroke-width="4.5"/>
-        </svg>
-        <svg class="sz-intro__icono" viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="74" cy="14" r="8" fill="currentColor" stroke="none"/>
-          <path d="M64 27 L50 50" stroke-width="9"/><path d="M62 31 L46 34 L40 26"/>
-          <path d="M62 31 L76 42 L88 36"/><path d="M50 50 L66 60 L62 78"/><path d="M50 50 L36 62 L14 64"/>
-        </svg>
-      </div>
-      <picture class="sz-intro__texto">
-        <source media="(min-width: 768px)" srcset="/img/sz-texto-1l.webp" />
-        <img src="/img/sz-texto-3l.webp" alt="Sebas Zampe Tria Team" decoding="sync" />
-      </picture>
+      <img class="sz-intro__texto" src="/img/sz-texto-3l.webp" width="520" height="227" alt="Sebas Zampe Tria Team" decoding="sync" />
     </div>
     <div class="sz-intro__wipe"></div>
   `;
@@ -140,14 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const intro = document.getElementById('sz-intro');
 
   if (intro) {
-    // Secuencia: SZ → natación → ciclismo → running → texto → brillo en todo → salida
+    // Secuencia: SZ → "SEBAS ZAMPE TRIA TEAM" → brillo en todo → salida
     const mostrar = (el, ms) => setTimeout(() => el && el.classList.add('is-visible'), ms);
     mostrar(intro.querySelector('.sz-intro__svg'), 120);
-    intro.querySelectorAll('.sz-intro__icono').forEach((ico, i) => mostrar(ico, 520 + i * 200));
-    mostrar(intro.querySelector('.sz-intro__texto'), 1150);
-    setTimeout(() => { intro.classList.add('sz-intro--glow'); }, 1350);
-    setTimeout(() => { intro.classList.add('sz-intro--exit'); }, 2150);
-    setTimeout(() => { intro.remove(); document.body.classList.add('intro-done'); }, 2890);
+    mostrar(intro.querySelector('.sz-intro__texto'), 520);
+    setTimeout(() => { intro.classList.add('sz-intro--glow'); }, 800);
+    setTimeout(() => { intro.classList.add('sz-intro--exit'); }, 1550);
+    setTimeout(() => { intro.remove(); document.body.classList.add('intro-done'); }, 2290);
   }
 
   /* ================================================
