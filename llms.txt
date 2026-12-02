@@ -13,10 +13,10 @@
 - Plataforma: TrainingPeaks (planificación, seguimiento y análisis)
 - Contacto: WhatsApp +54 9 11 5746-3710 · sebaszampe@gmail.com · Instagram @sebastianzamperoni
 
-## Planes
-- Plan Técnico de Natación: análisis biomecánico de brazada, entrenamientos de pileta y aguas abiertas, optimización de ritmos (CSS), monitoreo semanal en TrainingPeaks.
-- Preparación Triatlón Integral (programa insignia): natación, ciclismo y running en un solo plan, transiciones T1/T2, estrategia de carrera, gestión de carga (TSS), soporte prioritario.
-- Plan de Entrenamiento de Running: periodización por umbrales de ritmo, pasadas, cuestas y fuerza, estrategia de ritmo para el día de la carrera.
+## Planes y precios (por mes, en pesos argentinos)
+- Plan Técnico de Natación ($50.000): análisis biomecánico de brazada, entrenamientos de pileta y aguas abiertas, optimización de ritmos (CSS), monitoreo semanal en TrainingPeaks.
+- Preparación Triatlón Integral, programa insignia ($65.000): natación, ciclismo y running en un solo plan, transiciones T1/T2, estrategia de carrera, gestión de carga (TSS), soporte prioritario.
+- Plan de Entrenamiento de Running ($50.000): periodización por umbrales de ritmo, pasadas, cuestas y fuerza, estrategia de ritmo para el día de la carrera.
 
 ## Resultados de atletas (testimonios en el sitio)
 - Primer Ironman 70.3 en San Juan tras empezar triatlón en diciembre de 2023.
@@ -26,7 +26,7 @@
 
 ## Enlaces
 - Sitio: https://www.sztriateam.com/
-- Planes: https://www.sztriateam.com/#servicios
+- Planes y precios: https://www.sztriateam.com/#servicios
 - Testimonios: https://www.sztriateam.com/#testimonios
 - Preguntas frecuentes: https://www.sztriateam.com/#preguntas
 - Contacto: https://www.sztriateam.com/#contacto

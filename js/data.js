@@ -14,7 +14,7 @@ export const elementosATraducir = {
     "navbar.language": "ES",
     "navbar.home": "Home",
     "navbar.about": "About Me",
-    "navbar.plans": "Plans",
+    "navbar.plans": "Plans & Pricing",
     "navbar.testimonials": "Testimonials",
     "navbar.contact": "Contact",
     "navbar.startNow": "Start Now",
@@ -67,8 +67,8 @@ export const elementosATraducir = {
 
     // Planes Cabecera
     "plans.eyebrow": "TRAINING PROGRAMS",
-    "plans.title": "PREMIUM PLANS",
-    "plans.description": "Structured and personalized programs, delivered by TrainingPeaks. Each plan is a complete roadmap toward your goal.",
+    "plans.title": "PLANS & PRICING",
+    "plans.description": "Structured and personalized programs, delivered by TrainingPeaks, from ARS 50,000 per month. Each plan is a complete roadmap toward your goal.",
     "plans.ctaQuestion": "Don't know which plan fits you best?",
     "plans.ctaButton": "CONSULT ME FOR FREE",
     "plans.faqLink": "FAQ",
