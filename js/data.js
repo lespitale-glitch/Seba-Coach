@@ -70,18 +70,16 @@ export const elementosATraducir = {
     "plans.title": "PLANS & PRICING",
     "plans.description": "In-person pool swimming and remote triathlon and running plans, tracked in TrainingPeaks, from ARS 50,000 per month. Each plan is a complete roadmap toward your goal.",
     "plans.ctaQuestion": "Don't know which plan fits you best?",
-    "plans.ctaButton": "CONSULT ME FOR FREE",
+    "plans.ctaButton": "Ask on WhatsApp",
     "plans.faqLink": "FAQ",
 
     // Tarjetas de los Planes (Inglés)
 // Textos globales y copetes de los Planes en Inglés (NUEVO)
-    "plan.global.integrated": "Integrated Plan with TrainingPeaks",
-    "plan.natacion.tag": "In-person at the pool · All levels",
-    "plan.triatlon.tag": "Remote · From Sprint to Ironman",
-    "plan.running.tag": "Remote · From your first 10K to marathon",
+    "plan.natacion.tag": "In-person at the pool&nbsp;· All levels",
+    "plan.triatlon.tag": "Remote&nbsp;· From Sprint to Ironman",
+    "plan.running.tag": "Remote&nbsp;· From your first 10K to marathon",
     //AÑADIDOS ATENCION----
     "plan.natacion.titulo": "Technical<br />Swim Training",
-    "plan.natacion.desc": "In-person pool classes for swimmers of all levels who want to improve their technique, swim more comfortably and gain confidence, in the pool or open water.",
     "plan.natacion.f1": "Live correction from the pool deck to swim more comfortably and efficiently",
     "plan.natacion.f2": "Technique work on body position, breathing and coordination in the water",
     "plan.natacion.f3": "Planning adapted to your level: from your first laps to open water",
@@ -90,22 +88,20 @@ export const elementosATraducir = {
     "plan.natacion.badge": "1st trial class + assessment free of charge",
 
     "plan.triatlon.titulo": "Comprehensive<br />Triathlon Prep",
-    "plan.triatlon.desc": "The flagship program. Unified planning of all 3 disciplines adapted to your power zones, thresholds, and available time, maximizing training assimilation.",
     "plan.triatlon.f1": "Swimming, cycling and running organized in a single plan adapted to your real schedule",
     "plan.triatlon.f2": "Weekly restructuring via WhatsApp for trips, lack of time or fatigue (zero algorithms)",
     "plan.triatlon.f3": "Practical race strategy: pacing, transitions (T1/T2) and course reading",
     "plan.triatlon.f4": "Analysis of your workouts with the judgment of a coach and athlete with 32 years of experience",
     "plan.triatlon.btn": "Assess my goal with Seba",
-    "plan.triatlon.badge": "Most chosen · 1-on-1 human coaching",
+    "plan.triatlon.badge": "Most chosen&nbsp;· 1-on-1 human coaching",
 
     "plan.running.titulo": "Running<br />Training Plan",
-    "plan.running.desc": "Designed for runners who want to grab their first medal or smash their personal bests in road or trail distances, structuring intervals, long runs, and strength.",
     "plan.running.f1": "Routines adapted to your starting point and your available training days",
     "plan.running.f2": "Progressive work on endurance, pace changes and strength to prevent injuries",
     "plan.running.f3": "A clear pacing strategy to finish strong and enjoy race day",
     "plan.running.f4": "Session monitoring in TrainingPeaks with direct human feedback",
     "plan.running.btn": "Book a 15-min assessment",
-    "plan.running.badge": "Personalized planning · Weekly adjustment",
+    "plan.running.badge": "Personalized planning&nbsp;· Weekly adjustment",
 
     // TrainingPeaks Section
     "trainingPeaks.eyebrow": "OFFICIAL PLATFORM",

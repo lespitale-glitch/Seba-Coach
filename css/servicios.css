@@ -78,9 +78,12 @@
 
 /* ---- Card premium (Variante Central de Triatlón) ---- */
 .svc-card--premium {
-  border-color: rgba(241,66,127,0.25);
+  border-color: rgba(241,66,127,0.55);
   background: linear-gradient(145deg, #0d1428 0%, #111826 100%);
+  box-shadow: 0 0 0 1px rgba(241,66,127,0.15), 0 12px 48px rgba(241,66,127,0.16);
+  overflow: visible;           /* deja asomar la insignia sobre el borde superior */
 }
+.svc-card--premium:hover { border-color: rgba(241,66,127,0.8); }
 
 /* El acento del medio usa el color magenta en lugar de azul */
 .svc-card--premium::before {
@@ -137,27 +140,22 @@
   letter-spacing: -0.01em;
 }
 
-/* Descripción */
-.svc-card__desc {
-  font-size: 0.95rem;
-  color: var(--color-muted);
-  line-height: 1.65;
-  flex: 1;
-}
 
 /* Features */
 .svc-card__features {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  margin: 0.25rem 0 0.75rem;
   border-top: 1px solid var(--color-border);
 }
 
 .svc-card__features li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
+  line-height: 1.45;
   font-size: 0.88rem;
   color: var(--color-text);
   letter-spacing: 0.01em;
@@ -173,39 +171,11 @@
   color: var(--color-pink);
 }
 
-/* Botón base */
-.svc-card__btn { margin-top: auto; justify-content: center; width: 100%; }
-
-/* ---- Footer de la card: formato + botón ---- */
-.svc-card__footer {
+/* Botón: siempre abajo, ancho completo */
+.svc-card__btn {
   margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-/* Etiqueta de formato (TrainingPeaks) */
-.svc-card__format {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.svc-card__format i { color: var(--color-blue-lt); font-size: 0.8rem; }
-
-/* Botón ocupa el ancho completo dentro del footer */
-.svc-card__footer .svc-card__btn {
-  margin-top: 0;
-  width: 100%;
   justify-content: center;
+  width: 100%;
   padding-inline: 1rem;
   letter-spacing: 0.06em;
   text-align: center;
@@ -213,7 +183,16 @@
   text-wrap: balance;       /* si un texto largo no entra, corta en dos líneas parejas */
 }
 @media (max-width: 1100px), (max-width: 380px) {
-  .svc-card__footer .svc-card__btn { font-size: 0.72rem; letter-spacing: 0.04em; }
+  .svc-card__btn { font-size: 0.72rem; letter-spacing: 0.04em; }
+}
+/* Botón del plan destacado en rosa */
+.svc-card--premium .svc-card__btn {
+  background: var(--color-pink);
+  box-shadow: 0 6px 26px rgba(241, 66, 127, 0.35);
+}
+.svc-card--premium .svc-card__btn:hover {
+  background: var(--color-pink-lt);
+  box-shadow: 0 8px 34px rgba(241, 66, 127, 0.5);
 }
 
 /* ---- CTA SECUNDARIO — "¿No sabés cuál elegir?" ---- */
@@ -312,28 +291,41 @@
 .servicios__faq-link:hover { color: var(--color-white); }
 .servicios__faq-link:hover .servicios__faq-flecha { transform: translateX(4px); }
 
-/* Insignia del plan (prueba sin cargo, más elegido, etc.) */
+/* ---- Insignia del plan ---- */
 .svc-card__badge {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.75rem;
+  padding: 0.38rem 0.75rem;
   border-radius: 999px;
   background: rgba(30, 91, 198, 0.12);
   border: 1px solid rgba(30, 91, 198, 0.35);
   color: var(--color-blue-lt);
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.035em;
   line-height: 1.4;
   text-transform: uppercase;
-  text-wrap: balance;       /* si no entra en una línea, corta en dos parejas */
+  text-wrap: balance;
 }
-.svc-card__badge .bi { font-size: 0.8rem; flex-shrink: 0; }
-.svc-card--premium .svc-card__badge {
-  background: rgba(241, 66, 127, 0.12);
-  border-color: rgba(241, 66, 127, 0.45);
-  color: var(--color-pink-lt);
+.svc-card__badge .bi { font-size: 0.78rem; flex-shrink: 0; }
+
+/* Insignia del plan destacado: sobre el borde superior, centrada */
+.svc-card__badge--top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  white-space: nowrap;
+  max-width: calc(100% - 2rem);
+  background: var(--color-pink);
+  border-color: var(--color-pink);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(241, 66, 127, 0.45);
+}
+@media (max-width: 380px) {
+  .svc-card__badge--top { white-space: normal; text-align: center; }
 }
