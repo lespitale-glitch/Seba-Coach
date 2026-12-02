@@ -219,6 +219,7 @@ export const elementosATraducir = {
     "footer.navigation.trainingPeaks": "TrainingPeaks",
     "footer.navigation.testimonials": "Testimonials",
     "footer.navigation.faq": "FAQ",
+    "footer.navigation.review": "Leave a review",
     "footer.navigation.contact": "Contact",
     "footer.plans.title": "PLANS",
     "footer.plans.swimming": "Swimming Technical Plan",
@@ -249,6 +250,13 @@ export const elementosATraducir = {
     "galeria.alt.aguas": "Group swimming in a lake",
     "galeria.alt.plan": "Training plan",
     "galeria.alt.equipamiento": "Swimming equipment",
+
+    // Reseñas en Google
+    "reviews.title": "Already training with me?",
+    "reviews.desc": "Leave your review on Google: it helps other athletes find me.",
+    "reviews.button": "Leave a review",
+    "reviews.qrAlt": "QR code to leave a Google review",
+    "reviews.qrCaption": "Scan with your phone",
 
     // Preguntas frecuentes
     "faq.eyebrow": "Frequently asked questions",

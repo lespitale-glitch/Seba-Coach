@@ -503,6 +503,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ================================================
        ANALYTICS: clics a WhatsApp (por plan o general)
     ================================================ */
+  // Clics a "Dejá tu reseña" (Google)
+  document.querySelectorAll('a[data-resena]').forEach(a => {
+    a.addEventListener('click', () => medir('clic_resena', { ubicacion: a.closest('footer') ? 'footer' : 'testimonios' }));
+  });
+
   document.querySelectorAll('a[href*="wa.me/5491157463710"]').forEach(a => {
     a.addEventListener('click', () => {
       const plan = a.dataset.plan || (a.classList.contains('whatsapp-float') ? 'boton-flotante' : 'general');
