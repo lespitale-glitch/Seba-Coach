@@ -92,7 +92,7 @@ export const elementosATraducir = {
     "plan.triatlon.f2": "Weekly restructuring via WhatsApp for trips, lack of time or fatigue (zero algorithms)",
     "plan.triatlon.f3": "Practical race strategy: pacing, transitions (T1/T2) and course reading",
     "plan.triatlon.f4": "Analysis of your workouts with the judgment of a coach and athlete with 32 years of experience",
-    "plan.triatlon.btn": "Assess my goal with Seba",
+    "plan.triatlon.btn": "Assess my goal with Sebas",
     "plan.triatlon.badge": "Most chosen&nbsp;· 1-on-1 human coaching",
 
     "plan.running.titulo": "Running<br />Training Plan",
