@@ -25,9 +25,9 @@ import { elementosATraducir } from './data.js';
     <div class="sz-intro__logo">
       <img class="sz-intro__svg" src="/img/sz-mark.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
       <div class="sz-intro__iconos" aria-hidden="true">
-        <img class="sz-intro__icono" src="/img/icono-natacion.webp" width="300" height="234" alt="" decoding="sync" />
-        <img class="sz-intro__icono" src="/img/icono-ciclismo.webp" width="300" height="276" alt="" decoding="sync" />
-        <img class="sz-intro__icono" src="/img/icono-running.webp" width="248" height="300" alt="" decoding="sync" />
+        <img class="sz-intro__icono sz-intro__icono--natacion" src="/img/icono-natacion.webp" width="300" height="234" alt="" decoding="sync" />
+        <img class="sz-intro__icono sz-intro__icono--ciclismo" src="/img/icono-ciclismo.webp" width="300" height="276" alt="" decoding="sync" />
+        <img class="sz-intro__icono sz-intro__icono--running" src="/img/icono-running.webp" width="248" height="300" alt="" decoding="sync" />
       </div>
       <img class="sz-intro__texto" src="/img/sz-texto-3l.webp" width="520" height="227" alt="Sebas Zampe Tria Team" decoding="sync" />
     </div>

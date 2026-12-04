@@ -73,17 +73,19 @@
 }
 
 /* Íconos de natación, ciclismo y running (tomados de la remera del equipo) */
+/* Tamaños relativos fieles a la remera: la bici es la más grande (100%),
+   el corredor 88% y el nadador 40% (medido sobre la foto original). */
 .sz-intro__iconos {
+  --ico: 74px;                  /* alto de la bici */
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
-.sz-intro__icono {
-  display: block;
-  height: 58px;
-  width: auto;
-}
+.sz-intro__icono { display: block; width: auto; }
+.sz-intro__icono--ciclismo { height: var(--ico); }
+.sz-intro__icono--running  { height: calc(var(--ico) * 0.88); }
+.sz-intro__icono--natacion { height: calc(var(--ico) * 0.40); }
 
 .sz-intro__texto {
   display: block;
@@ -108,16 +110,14 @@
 @media (max-width: 767px) {
   .sz-intro__logo { gap: 0.9rem; }
   .sz-intro__svg { width: 150px; height: 150px; }
-  .sz-intro__iconos { gap: 1.1rem; }
-  .sz-intro__icono { height: 46px; }
+  .sz-intro__iconos { --ico: 58px; gap: 1.1rem; }
   .sz-intro__texto { width: 205px; }
 }
 /* Pantallas bajitas (celular acostado) */
 @media (max-height: 520px) {
   .sz-intro__logo { gap: 0.5rem; }
   .sz-intro__svg { width: 95px; height: 95px; }
-  .sz-intro__iconos { gap: 0.9rem; }
-  .sz-intro__icono { height: 32px; }
+  .sz-intro__iconos { --ico: 40px; gap: 0.9rem; }
   .sz-intro__texto { width: 135px; }
 }
 @media (prefers-reduced-motion: reduce) {
