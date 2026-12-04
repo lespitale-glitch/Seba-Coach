@@ -507,6 +507,54 @@ document.addEventListener('DOMContentLoaded', () => {
   mostrarSugerenciaIngles();
 
   /* ================================================
+       HERO: contadores animados (0 → número real)
+    ================================================ */
+  const contadores = document.querySelectorAll('.hero__stat strong');
+  const animarContador = (el) => {
+    const original = el.textContent.trim();          // ej: "+32 años"
+    const match = original.match(/^(\D*)(\d+)(.*)$/);
+    if (!match) return;
+    const [, antes, numero, despues] = match;
+    const final = parseInt(numero, 10);
+    const duracion = 1400;
+    const inicio = performance.now();
+    let ultimo = '';
+    const paso = (ahora) => {
+      if (ultimo && el.textContent !== ultimo) return;   // cambió el idioma: dejo el texto nuevo
+      const t = Math.min((ahora - inicio) / duracion, 1);
+      const valor = Math.round(final * (1 - Math.pow(1 - t, 3)));   // arranca rápido y frena al final
+      ultimo = antes + valor + despues;
+      el.textContent = ultimo;
+      if (t < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+  const arrancarContadores = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Arranca cuando el número se ve en pantalla (en celu están más abajo)
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.remove('contador-pendiente');
+        animarContador(e.target);
+        console.log('[hero] Contador animado:', e.target.textContent);
+      });
+    }, { threshold: 0.3 });
+    contadores.forEach((el) => { el.classList.add('contador-pendiente'); io.observe(el); });
+  };
+  if (contadores.length) {
+    // Espera a que termine la intro animada (si se está mostrando)
+    if (document.body.classList.contains('intro-done')) arrancarContadores();
+    else {
+      const obs = new MutationObserver(() => {
+        if (document.body.classList.contains('intro-done')) { obs.disconnect(); arrancarContadores(); }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  /* ================================================
        HERO: parallax suave (el fondo baja más lento que el texto)
     ================================================ */
   const heroBg = document.querySelector('.hero__bg');

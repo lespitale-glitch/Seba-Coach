@@ -678,3 +678,6 @@ a:hover .footer__logo-svg {
   background: var(--color-orange);
   border-color: var(--color-orange);
 }
+/* Contadores del hero: números de ancho fijo para que no "bailen" al animar */
+.hero__stat strong { font-variant-numeric: tabular-nums; }
+.hero__stat strong.contador-pendiente { opacity: 0; }   /* oculto hasta que arranca el contador */
