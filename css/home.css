@@ -380,6 +380,19 @@ a:hover .footer__logo-svg {
   object-fit: cover;
   object-position: center 30%;
   filter: brightness(0.55);
+  transform-origin: 60% 40%;
+  animation: hero-kenburns 24s ease-in-out infinite alternate;  /* zoom lento (efecto Ken Burns) */
+  will-change: transform;
+}
+/* Parallax: main.js mueve el fondo más lento que el texto al hacer scroll */
+.hero__bg { will-change: transform; }
+
+@keyframes hero-kenburns {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to   { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__img { animation: none; transform: scale(1.04); }
 }
 
 /* Overlay en capas */

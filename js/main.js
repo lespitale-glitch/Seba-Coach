@@ -507,6 +507,25 @@ document.addEventListener('DOMContentLoaded', () => {
   mostrarSugerenciaIngles();
 
   /* ================================================
+       HERO: parallax suave (el fondo baja más lento que el texto)
+    ================================================ */
+  const heroBg = document.querySelector('.hero__bg');
+  const quiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroBg && !quiereMenosMovimiento) {
+    let pendiente = false;
+    const moverFondo = () => {
+      pendiente = false;
+      const y = window.scrollY;
+      if (y > window.innerHeight * 1.2) return;           // fuera del hero: no hace falta
+      heroBg.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!pendiente) { pendiente = true; requestAnimationFrame(moverFondo); }
+    }, { passive: true });
+    console.log('[hero] Parallax activo');
+  }
+
+  /* ================================================
        ANALYTICS: clics a WhatsApp (por plan o general)
     ================================================ */
   // Clics a "Dejá tu reseña" (Google)
