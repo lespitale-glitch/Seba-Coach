@@ -511,7 +511,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ================================================ */
   const heroBg = document.querySelector('.hero__bg');
   const quiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (heroBg && !quiereMenosMovimiento) {
+  // Solo en compu (mouse + pantalla ancha). En celu/tablet el scroll táctil lo hace ver a saltos.
+  const esCompu = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches;
+  if (!esCompu) console.log('[hero] Parallax desactivado (celular/tablet)');
+  if (heroBg && !quiereMenosMovimiento && esCompu) {
     let pendiente = false;
     const moverFondo = () => {
       pendiente = false;
