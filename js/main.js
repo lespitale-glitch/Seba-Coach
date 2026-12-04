@@ -24,6 +24,11 @@ import { elementosATraducir } from './data.js';
   splash.innerHTML = `
     <div class="sz-intro__logo">
       <img class="sz-intro__svg" src="/img/sz-mark.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
+      <div class="sz-intro__iconos" aria-hidden="true">
+        <img class="sz-intro__icono" src="/img/icono-natacion.webp" width="300" height="234" alt="" decoding="sync" />
+        <img class="sz-intro__icono" src="/img/icono-ciclismo.webp" width="300" height="276" alt="" decoding="sync" />
+        <img class="sz-intro__icono" src="/img/icono-running.webp" width="248" height="300" alt="" decoding="sync" />
+      </div>
       <img class="sz-intro__texto" src="/img/sz-texto-3l.webp" width="520" height="227" alt="Sebas Zampe Tria Team" decoding="sync" />
     </div>
     <div class="sz-intro__wipe"></div>
@@ -118,13 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const intro = document.getElementById('sz-intro');
 
   if (intro) {
-    // Secuencia: SZ → "SEBAS ZAMPE TRIA TEAM" → brillo en todo → salida
+    // Secuencia: SZ → natación, ciclismo, running → "SEBAS ZAMPE TRIA TEAM" → brillo en todo → salida
     const mostrar = (el, ms) => setTimeout(() => el && el.classList.add('is-visible'), ms);
     mostrar(intro.querySelector('.sz-intro__svg'), 120);
-    mostrar(intro.querySelector('.sz-intro__texto'), 520);
-    setTimeout(() => { intro.classList.add('sz-intro--glow'); }, 800);
-    setTimeout(() => { intro.classList.add('sz-intro--exit'); }, 1550);
-    setTimeout(() => { intro.remove(); document.body.classList.add('intro-done'); }, 2290);
+    intro.querySelectorAll('.sz-intro__icono').forEach((ico, i) => mostrar(ico, 480 + i * 170));
+    mostrar(intro.querySelector('.sz-intro__texto'), 1050);
+    setTimeout(() => { intro.classList.add('sz-intro--glow'); }, 1300);
+    setTimeout(() => { intro.classList.add('sz-intro--exit'); }, 2100);
+    setTimeout(() => { intro.remove(); document.body.classList.add('intro-done'); }, 2840);
   }
 
   /* ================================================
