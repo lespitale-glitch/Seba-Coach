@@ -341,31 +341,70 @@ document.addEventListener('DOMContentLoaded', () => {
      ================================================ */
   const galeriaGrid = document.getElementById('galeriaGrid');
   if (galeriaGrid) {
-    galeriaGrid.querySelectorAll('.galeria__item img').forEach(img => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const overlay = document.createElement('div');
-        overlay.className = 'lightbox-overlay';
+    const fotos = Array.from(galeriaGrid.querySelectorAll('.galeria__item img'));
+    const flecha = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-        const bigImg = document.createElement('img');
-        bigImg.src = img.src;
-        bigImg.alt = img.alt;
+    const abrirLightbox = (inicio) => {
+      let actual = inicio;
+      const overlay = document.createElement('div');
+      overlay.className = 'lightbox-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', 'Galería de fotos');
+      overlay.innerHTML = `
+        <img class="lightbox__img" alt="">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior">${flecha('M15 5l-7 7 7 7')}</button>
+        <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Foto siguiente">${flecha('M9 5l7 7-7 7')}</button>
+        <span class="lightbox__contador"></span>`;
+      const bigImg = overlay.querySelector('.lightbox__img');
+      const contador = overlay.querySelector('.lightbox__contador');
 
-        overlay.appendChild(bigImg);
-        document.body.appendChild(overlay);
-        document.body.style.overflow = 'hidden';
+      const mostrar = (i) => {
+        actual = (i + fotos.length) % fotos.length;        // da la vuelta al llegar al final
+        const f = fotos[actual];
+        bigImg.src = f.currentSrc || f.src;
+        bigImg.alt = f.alt;
+        contador.textContent = `${actual + 1} / ${fotos.length}`;
+        // Precarga la siguiente para que el paso sea instantáneo
+        const sig = fotos[(actual + 1) % fotos.length];
+        new Image().src = sig.currentSrc || sig.src;
+      };
 
-        const handleKey = (ev) => { if (ev.key === 'Escape') closeLightbox(); };
-        function closeLightbox() {
-          document.removeEventListener('keydown', handleKey);
-          overlay.style.opacity = '0';
-          overlay.style.transition = 'opacity 0.2s ease';
-          setTimeout(() => { overlay.remove(); document.body.style.overflow = ''; }, 200);
-        }
-        overlay.addEventListener('click', closeLightbox);
-        document.addEventListener('keydown', handleKey);
+      const cerrar = () => {
+        document.removeEventListener('keydown', teclas);
+        overlay.style.transition = 'opacity 0.2s ease';
+        overlay.style.opacity = '0';
+        setTimeout(() => { overlay.remove(); document.body.style.overflow = ''; }, 200);
+      };
+      const teclas = (ev) => {
+        if (ev.key === 'Escape') cerrar();
+        else if (ev.key === 'ArrowRight') mostrar(actual + 1);
+        else if (ev.key === 'ArrowLeft') mostrar(actual - 1);
+      };
+
+      overlay.querySelector('.lightbox__nav--prev').addEventListener('click', (ev) => { ev.stopPropagation(); mostrar(actual - 1); });
+      overlay.querySelector('.lightbox__nav--next').addEventListener('click', (ev) => { ev.stopPropagation(); mostrar(actual + 1); });
+
+      // Deslizar con el dedo en celu/tablet
+      let x0 = null, deslizo = false;
+      overlay.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; deslizo = false; }, { passive: true });
+      overlay.addEventListener('touchend', (ev) => {
+        if (x0 === null) return;
+        const dx = ev.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 45) { deslizo = true; mostrar(actual + (dx < 0 ? 1 : -1)); }
       });
+      overlay.addEventListener('click', () => { if (deslizo) { deslizo = false; return; } cerrar(); });
+
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', teclas);
+      mostrar(inicio);
+      console.log('[galeria] Carrete abierto en la foto', inicio + 1, 'de', fotos.length);
+    };
+
+    fotos.forEach((img, i) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', (e) => { e.stopPropagation(); abrirLightbox(i); });
     });
   }
 

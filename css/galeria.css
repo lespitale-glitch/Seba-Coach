@@ -113,6 +113,50 @@
   cursor: default;
 }
 
+/* Carrete: flechas y contador (discretos, semitransparentes) */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(2,30,70,0.45);
+  color: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity .2s ease, background .2s ease, border-color .2s ease;
+}
+/* hover solo con mouse: en celular el rosa quedaba "pegado" después de tocar */
+@media (hover: hover) {
+  .lightbox__nav:hover { opacity: 1; background: rgba(241,66,127,0.35); border-color: rgba(241,66,127,0.6); }
+}
+.lightbox__nav:focus-visible {
+  opacity: 1;
+  background: rgba(241,66,127,0.35);
+  border-color: rgba(241,66,127,0.6);
+  outline: none;
+}
+.lightbox__nav--prev { left: 18px; }
+.lightbox__nav--next { right: 18px; }
+.lightbox__contador {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.6);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .lightbox__nav { width: 38px; height: 38px; opacity: 0.55; }
+  .lightbox__nav--prev { left: 8px; }
+  .lightbox__nav--next { right: 8px; }
+}
+
 /* ====================================================
    RESPONSIVE — galeria.css
 ==================================================== */
