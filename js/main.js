@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ================================================ */
   const form = document.getElementById('coachForm');
   // Dirección del script de Google (Apps Script) que recibe las consultas
-  const URL_CONSULTAS = 'PEGAR_URL_DE_APPS_SCRIPT';
+  const URL_CONSULTAS = 'https://script.google.com/macros/s/AKfycbx8FzpzXhcwsK49LV3hnHxQ9pA1TqnIhLH5h7SPaeJdYLJk9LZq7D1e0ZRyhtR8G3h7kQ/exec';
   const cargaPagina = Date.now();
   if (form) {
     form.addEventListener('submit', (e) => {
