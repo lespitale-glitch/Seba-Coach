@@ -409,74 +409,57 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ================================================
-       FORMULARIO: PRUEBA DE CONEXIÓN CON LOGS DE CONTROL
+       FORMULARIO: envío a Apps Script con verificación Turnstile
     ================================================ */
   const form = document.getElementById('coachForm');
+  // Dirección del script de Google (Apps Script) que recibe las consultas
+  const URL_CONSULTAS = 'PEGAR_URL_DE_APPS_SCRIPT';
+  const cargaPagina = Date.now();
   if (form) {
-    console.log("Formulario detectado en el DOM correctamente."); // CONTROL 1
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      console.log("Evento submit disparado."); // CONTROL 2
-
       const btn = form.querySelector('[type="submit"]');
       const orig = btn.innerHTML;
+      const estadoBoton = (html, color) => { btn.innerHTML = html; btn.style.background = color; };
+      const restaurar = () => setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; }, 4000);
 
-      // 1. CONTROL ANTI-SPAM (Honeypot)
-      const trampa = document.getElementById('campo_trampa');
-      console.log("Valor de la trampa anti-spam:", trampa ? trampa.value : "No existe el input"); // CONTROL 3
-
-      if (trampa && trampa.value !== "") {
-        console.warn("¡ENVÍO BLOQUEADO POR TRAMPA SENSORA! El campo oculto contenía texto."); // CONTROL 4
-        btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ¡Mensaje enviado!';
-        btn.style.background = '#2e7d32';
-        form.reset();
+      const fd = new FormData(form);
+      const token = fd.get('cf-turnstile-response');
+      if (!token) {
+        console.warn('[form] Falta la verificación anti-bots');
+        estadoBoton('<i class="bi bi-shield-exclamation"></i> Esperá la verificación', '#b26a00');
+        restaurar();
         return;
       }
 
-      // 2. Animación de carga
-      btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Enviando...';
+      const datos = {
+        nombre: fd.get('nombre'), telefono: fd.get('telefono'), email: fd.get('email'),
+        objetivo: fd.get('objetivo'), entrena: fd.get('entrena'), comentario: fd.get('comentario') || '',
+        trampa: fd.get('campo_trampa') || '', tiempo: Date.now() - cargaPagina, token
+      };
+
       btn.disabled = true;
-      btn.style.background = '#444';
+      estadoBoton('<i class="bi bi-hourglass-split"></i> Enviando...', '#444');
+      console.log('[form] Enviando consulta…');
 
-      // 3. Captura y visualización de lo que viaja
-      const formData = new FormData(form);
-      console.log("Datos capturados para enviar:"); // CONTROL 5
-      for (let [key, value] of formData.entries()) {
-        console.log(`- ${key}: ${value}`);
-      }
-
-      const actionURL = form.action;
-      console.log("Enviando a la URL:", actionURL); // CONTROL 6
-
-      // 4. Intento de envío real
-      fetch(actionURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: formData
-      })
-        .then(() => {
-          console.log("¡FETCH EXITOSO! Google aceptó la petición."); // CONTROL 7
-          medir('generate_lead', { metodo: 'formulario', plan: (document.getElementById('objetivo') || {}).value || '' });
-          btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ¡Mensaje enviado!';
-          btn.style.background = '#2e7d32';
+      fetch(URL_CONSULTAS, { method: 'POST', body: JSON.stringify(datos) })   // text/plain: sin preflight CORS
+        .then(r => r.json())
+        .then(r => {
+          if (!r.ok) throw new Error(r.error || 'rechazada');
+          console.log('[form] ✔ Consulta recibida');
+          medir('generate_lead', { metodo: 'formulario', plan: datos.objetivo || '' });
+          estadoBoton('<i class="bi bi-check-circle-fill"></i> ¡Mensaje enviado!', '#2e7d32');
           form.reset();
         })
-        .catch((error) => {
-          console.error("¡FALLÓ EL FETCH! Error de conexión de red:", error); // CONTROL 8
-          btn.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Error al enviar';
-          btn.style.background = '#d32f2f';
+        .catch(err => {
+          console.error('[form] ✘ No se pudo enviar:', err.message);
+          estadoBoton('<i class="bi bi-exclamation-triangle-fill"></i> Error, probá por WhatsApp', '#d32f2f');
         })
         .finally(() => {
-          setTimeout(() => {
-            btn.innerHTML = orig;
-            btn.style.background = '';
-            btn.disabled = false;
-          }, 4000);
+          if (window.turnstile) window.turnstile.reset();   // cada token sirve una sola vez
+          restaurar();
         });
     });
-  } else {
-    console.error("ERROR CRÍTICO: No se encontró ningún elemento con ID 'coachForm' en el DOM."); // CONTROL EXTRA
   }
 
   /* ================================================

@@ -1472,8 +1472,8 @@
             <form
               class="form"
               id="coachForm"
-              action="https://docs.google.com/forms/d/e/1FAIpQLSdyzix7unUBRbHrC9EQbK43lVUBIkTLqDwbPFy06sqRkhYv7A/formResponse"
               method="POST"
+             
             >
               <!-- TRAMPA PARA BOTS (HONEYPOT): Completamente invisible para humanos -->
               <div style="display: none; overflow: hidden" aria-hidden="true">
@@ -1503,7 +1503,7 @@
                   <input
                     type="text"
                     id="nombre"
-                    name="entry.824078581"
+                    name="nombre"
                     class="form__input"
                     placeholder="Juan Pérez"
                     data-i18n-placeholder="contact.form.namePlaceholder"
@@ -1521,7 +1521,7 @@
                   <input
                     type="tel"
                     id="contacto_via"
-                    name="entry.1918407955"
+                    name="telefono"
                     class="form__input"
                     placeholder="+54 11 1234-5678"
                     data-i18n-placeholder="contact.form.phonePlaceholder"
@@ -1539,7 +1539,7 @@
                 <input
                   type="email"
                   id="email"
-                  name="entry.3278625"
+                  name="email"
                   class="form__input"
                   placeholder="juan@email.com"
                   data-i18n-placeholder="contact.form.emailPlaceholder"
@@ -1557,7 +1557,7 @@
                 </label>
                 <select
                   id="objetivo"
-                  name="entry.1327758608"
+                  name="objetivo"
                   class="form__input form__select"
                   required
                 >
@@ -1608,7 +1608,7 @@
                   <label class="form__radio-label">
                     <input
                       type="radio"
-                      name="entry.2087449932"
+                      name="entrena"
                       value="si"
                       required
                     />
@@ -1618,7 +1618,7 @@
                   <label class="form__radio-label">
                     <input
                       type="radio"
-                      name="entry.2087449932"
+                      name="entrena"
                       value="no"
                       required
                     />
@@ -1630,7 +1630,7 @@
                   <label class="form__radio-label">
                     <input
                       type="radio"
-                      name="entry.2087449932"
+                      name="entrena"
                       value="irregular"
                       required
                     />
@@ -1651,13 +1651,16 @@
                 </label>
                 <textarea
                   id="comentario"
-                  name="entry.555635125"
+                  name="comentario"
                   class="form__input form__textarea"
                   rows="3"
                   placeholder="Experiencia previa, disponibilidad horaria, lesiones..."
                   data-i18n-placeholder="contact.form.commentPlaceholder"
                 ></textarea>
               </div>
+
+              <!-- Verificación anti-bots (Cloudflare Turnstile) -->
+              <div class="form__captcha cf-turnstile" data-sitekey="0x4AAAAAAG9Ifgu5gLdP_rqx" data-theme="dark" data-size="flexible"></div>
 
               <div class="form__actions">
                 <button type="submit" class="btn btn--cta btn--submit">
@@ -1887,5 +1890,6 @@
     >
       <i class="bi bi-whatsapp"></i>
     </a>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </body>
 </html>
