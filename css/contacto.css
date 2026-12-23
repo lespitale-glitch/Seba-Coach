@@ -251,6 +251,11 @@
   cursor: pointer;
 }
 
+/* Teléfono: código de país + número */
+.form__tel { display: flex; gap: 0.5rem; }
+.form__tel-pais { flex: 0 0 auto; width: 6.6rem; padding-right: 2rem; background-position: right 0.7rem center; }
+.form__hint { font-size: 0.72rem; color: var(--color-muted); letter-spacing: 0.02em; margin-top: -0.2rem; }
+
 /* Textarea */
 .form__textarea {
   resize: vertical;

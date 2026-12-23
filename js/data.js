@@ -284,7 +284,8 @@ export const elementosATraducir = {
 
     // Placeholders del formulario
     "contact.form.namePlaceholder": "John Smith",
-    "contact.form.phonePlaceholder": "+54 11 1234-5678",
+    "contact.form.phonePlaceholder": "11 1234-5678",
+    "contact.form.phoneHint": "Area code + number",
     "contact.form.emailPlaceholder": "john@email.com",
     "contact.form.commentPlaceholder": "Previous experience, availability, injuries..."
   }

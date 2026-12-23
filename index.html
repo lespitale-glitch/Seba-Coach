@@ -1518,15 +1518,31 @@
                     >
                     <span>*</span>
                   </label>
-                  <input
-                    type="tel"
-                    id="contacto_via"
-                    name="telefono"
-                    class="form__input"
-                    placeholder="+54 11 1234-5678"
-                    data-i18n-placeholder="contact.form.phonePlaceholder"
-                    required
-                  />
+                  <div class="form__tel">
+                    <select id="codigo_pais" name="pais" class="form__input form__select form__tel-pais" aria-label="Código de país">
+                      <option value="54" selected>AR +54</option>
+                      <option value="598">UY +598</option>
+                      <option value="56">CL +56</option>
+                      <option value="595">PY +595</option>
+                      <option value="591">BO +591</option>
+                      <option value="55">BR +55</option>
+                      <option value="34">ES +34</option>
+                      <option value="1">US +1</option>
+                      <option value="otro">Otro</option>
+                    </select>
+                    <input
+                      type="tel"
+                      id="contacto_via"
+                      name="telefono"
+                      class="form__input"
+                      placeholder="11 1234-5678"
+                      data-i18n-placeholder="contact.form.phonePlaceholder"
+                      inputmode="tel"
+                      autocomplete="tel-national"
+                      required
+                    />
+                  </div>
+                  <small class="form__hint" data-i18n="contact.form.phoneHint">Código de área sin 0 y número sin 15</small>
                 </div>
               </div>
 

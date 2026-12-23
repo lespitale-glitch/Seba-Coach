@@ -433,7 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const datos = {
-        nombre: fd.get('nombre'), telefono: fd.get('telefono'), email: fd.get('email'),
+        nombre: fd.get('nombre'),
+        telefono: (fd.get('pais') === 'otro' ? '' : '+' + fd.get('pais') + ' ') + fd.get('telefono'),
+        pais: fd.get('pais'), numero: fd.get('telefono'), email: fd.get('email'),
         objetivo: fd.get('objetivo'), entrena: fd.get('entrena'), comentario: fd.get('comentario') || '',
         trampa: fd.get('campo_trampa') || '', tiempo: Date.now() - cargaPagina, token
       };
