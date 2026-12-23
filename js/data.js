@@ -180,7 +180,7 @@ export const elementosATraducir = {
     "contact.descriptionLineOne": "Complete the form and I will respond in less than 24 hours.",
     "contact.descriptionLineTwo": "The first consultation is always free.",
     "contact.details.location.label": "LOCATION",
-    "contact.details.location.value": "Buenos Aires City, Argentina",
+    "contact.details.location.value": "Pool: Zufriategui 1251, Vicente López\u00a0· Online plans nationwide",
     "contact.details.whatsapp.label": "WHATSAPP",
     "contact.details.whatsapp.value": "+54 9 11 5746 3710",
     "contact.details.email.label": "EMAIL",

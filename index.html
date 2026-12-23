@@ -34,10 +34,8 @@
     <!-- =============================================
          GEO / LOCALIZACIÓN
     ============================================= -->
-    <meta name="geo.region" content="AR-C" />
-    <meta name="geo.placename" content="Ciudad de Buenos Aires, Argentina" />
-    <meta name="geo.position" content="-34.6037;-58.3816" />
-    <meta name="ICBM" content="-34.6037, -58.3816" />
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Vicente López, Buenos Aires, Argentina" />
 
     <!-- =============================================
          OPEN GRAPH (Facebook, WhatsApp, Instagram)
@@ -115,7 +113,6 @@
             "email": "sebaszampe@gmail.com",
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Ciudad de Buenos Aires",
               "addressRegion": "Buenos Aires",
               "addressCountry": "AR"
             },
@@ -144,28 +141,19 @@
             "image": "https://www.sztriateam.com/img/og-image.jpg",
             "priceRange": "$$",
             "areaServed": [
-              {
-                "@type": "City",
-                "name": "Ciudad de Buenos Aires"
-              },
-              {
-                "@type": "Country",
-                "name": "Argentina"
-              }
+              { "@type": "City", "name": "Vicente López" },
+              { "@type": "AdministrativeArea", "name": "Zona Norte del Gran Buenos Aires" },
+              { "@type": "City", "name": "Ciudad de Buenos Aires" },
+              { "@type": "Country", "name": "Argentina" }
             ],
             "founder": {
               "@id": "https://www.sztriateam.com/#person"
             },
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Ciudad de Buenos Aires",
-              "addressRegion": "Buenos Aires",
+              "addressLocality": "Vicente López",
+              "addressRegion": "Provincia de Buenos Aires",
               "addressCountry": "AR"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": -34.6037,
-              "longitude": -58.3816
             },
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
@@ -176,7 +164,18 @@
                   "itemOffered": {
                     "@type": "Service",
                     "name": "Entrenamiento Técnico de Natación",
-                    "description": "Clases presenciales en pileta para todos los niveles, en el Club Banco Nación (Vicente López), lunes y viernes de 7 a 8 h. Primera clase de prueba con diagnóstico sin cargo. Seguimiento en TrainingPeaks."
+                    "description": "Clases presenciales en pileta para todos los niveles, en el Club Banco Nación (Zufriategui 1251, Vicente López), lunes y viernes de 7 a 8 h. Primera clase de prueba con diagnóstico sin cargo. Seguimiento en TrainingPeaks.",
+                    "availableAtOrFrom": {
+                      "@type": "Place",
+                      "name": "Club Banco Nación — sede Zufriategui",
+                      "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Zufriategui 1251",
+                        "addressLocality": "Vicente López",
+                        "addressRegion": "Provincia de Buenos Aires",
+                        "addressCountry": "AR"
+                      }
+                    }
                   },
                   "price": "50000",
                   "priceCurrency": "ARS",
@@ -1389,7 +1388,7 @@
                   <strong data-i18n="contact.details.location.label"
                     >Ubicación</strong
                   ><span data-i18n="contact.details.location.value"
-                    >Ciudad de Buenos Aires, Argentina</span
+                    >Pileta: Zufriategui 1251, Vicente López&nbsp;· Planes online en todo el país</span
                   >
                 </div>
               </li>
