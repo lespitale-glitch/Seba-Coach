@@ -4,7 +4,7 @@ Genera la web a partir de cliente.json + las plantillas de fuente/.
 
   Uso (MAC o PC):  python3 generar.py
 
-Escribe: index.html, js/data.js y llms.txt.
+Escribe: index.html, js/data.js, llms.txt, privacidad.html y 404.html.
 NO edites esos tres archivos a mano: editá cliente.json (datos) o fuente/ (diseño/textos)
 y volvé a correr este script.
 """
@@ -12,7 +12,8 @@ import json, re, sys, html
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-SALIDAS = {'fuente/index.html': 'index.html', 'fuente/data.js': 'js/data.js', 'fuente/llms.txt': 'llms.txt'}
+SALIDAS = {'fuente/index.html': 'index.html', 'fuente/data.js': 'js/data.js', 'fuente/llms.txt': 'llms.txt',
+           'fuente/privacidad.html': 'privacidad.html', 'fuente/404.html': '404.html'}
 
 
 def precio_es(n): return '$' + f'{n:,}'.replace(',', '.')      # $50.000

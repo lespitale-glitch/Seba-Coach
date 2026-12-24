@@ -64,3 +64,6 @@ AddCharset UTF-8 .txt .xml .html .css .js .json
 
 # ---- Sin listado de carpetas ----
 Options -Indexes
+
+# Página de error propia
+ErrorDocument 404 /404.html

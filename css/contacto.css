@@ -661,3 +661,8 @@
 @media (prefers-reduced-motion: reduce) {
   .les-firma__cursor { animation: none; opacity: 1; }
 }
+
+/* Aviso de privacidad debajo del formulario y link en el pie */
+.form__legal { font-size: 0.78rem; color: var(--color-muted); margin: -0.2rem 0 1rem; line-height: 1.45; }
+.form__legal a, .footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer__legal { font-size: 12px; opacity: 0.7; }

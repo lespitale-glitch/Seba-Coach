@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada · SZ Tria Team</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Barlow+Condensed:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .e404 { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.4rem; gap: 1.2rem; }
+      .e404__logo { width: 92px; height: auto; }
+      .e404__num { font-family: var(--font-display); font-weight: 900; font-size: clamp(4.5rem, 20vw, 8rem); line-height: 1; color: var(--color-pink); }
+      .e404 h1 { font-family: var(--font-display); font-weight: 900; color: #fff; text-transform: uppercase; font-size: clamp(1.3rem, 4.5vw, 1.9rem); }
+      .e404 p { color: #9aa4ba; font-size: 1.2rem; max-width: 30rem; }
+      .e404__botones { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: .6rem; }
+      .e404__btn { display: inline-block; padding: .9rem 1.6rem; border-radius: 6px; font-family: var(--font-display); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+      .e404__btn--inicio { background: var(--color-pink); color: #fff; }
+      .e404__btn--wa { border: 1px solid rgba(255,255,255,.25); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <main class="e404">
+      <img class="e404__logo" src="/img/sz-mark.webp" alt="SZ Tria Team" width="92" height="92" />
+      <div class="e404__num">404</div>
+      <h1>Esta página no existe</h1>
+      <p>Puede que el link esté mal escrito o que la página se haya movido. Volvé al inicio o escribime directo.</p>
+      <div class="e404__botones">
+        <a class="e404__btn e404__btn--inicio" href="/">Volver al inicio</a>
+        <a class="e404__btn e404__btn--wa" href="https://wa.me/{{contacto.whatsapp}}" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      </div>
+    </main>
+  </body>
+</html>
