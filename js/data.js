@@ -292,6 +292,6 @@ export const elementosATraducir = {
     "contact.form.phonePlaceholder": "11 1234-5678",
     "contact.form.phoneHint": "Include the area code",
     "contact.form.emailPlaceholder": "john@email.com",
-    "contact.form.commentPlaceholder": "Previous experience, availability, injuries..."
+    "contact.form.commentPlaceholder": "Previous experience, availability, target race..."
   }
 };
