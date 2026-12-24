@@ -1,0 +1,38 @@
+# SZ Tria Team — Sebastián Zamperoni
+
+> Entrenador de triatlón, running, natación y ciclismo en Buenos Aires, Argentina. Profesor y entrenador certificado con más de 32 años en el deporte de resistencia. Entrenamiento técnico de natación presencial en el Club Banco Nación, sede Zufriategui ({{ubicacion.direccion}}, Vicente López, Zona Norte del Gran Buenos Aires) (lunes y viernes de 7 a 8 h), y planes de triatlón y running a distancia, personalizados y con seguimiento en TrainingPeaks, para cualquier nivel (inicial, avanzado o profesional).
+
+## Datos clave
+- Nombre: Sebastián Zamperoni (fundador de SZ Tria Team)
+- Ubicación: natación presencial en Club Banco Nación, {{ubicacion.direccion}}, Vicente López (Zona Norte, Gran Buenos Aires); planes de triatlón y running online para toda Argentina
+- Zona de clases presenciales: Vicente López, La Lucila, Martínez, Carapachay, Munro, Villa Adelina, Núñez, Belgrano y Saavedra
+- Disciplinas: triatlón (Sprint, Short, 70.3, Ironman), running (10K, media maratón, maratón, trail), natación (pileta y aguas abiertas), ciclismo
+- Formación: profesor de Educación Física; finisher de varios Ironman 70.3
+- Experiencia: más de 32 años; más de 200 atletas entrenados; más de 30 finishes en larga distancia
+- Modalidad: natación presencial en pileta (Club Banco Nación, sede Zufriategui, Vicente López, lunes y viernes de 7 a 8 h; pileta descubierta en verano y cubierta en invierno); triatlón y running a distancia, desde cualquier lugar
+- Nivel: cualquiera, desde la primera carrera hasta clasificar a un mundial
+- Precios por mes (pesos argentinos): {{planes.triatlon.nombre}} {{planes.triatlon.precio}}; {{planes.natacion.nombre}} {{planes.natacion.precio}}; {{planes.running.nombre}} {{planes.running.precio}}
+- Prueba: la primera clase de natación con diagnóstico es sin cargo; para triatlón y running se agenda una evaluación del objetivo y un diagnóstico de 15 minutos por WhatsApp
+- Seguimiento: humano 1 a 1, con ajustes semanales por WhatsApp y devolución en TrainingPeaks (sin planes automáticos por algoritmo)
+- Running solo: sí, se puede entrenar solo running (10K a maratón), sin hacer triatlón, 100 % a distancia
+- Diferencial: sin plantillas ni planes automáticos ni IA; ajuste semanal hecho por Sebastián, con contacto directo por WhatsApp
+- Contacto: WhatsApp {{contacto.whatsapp_visible}} · {{contacto.email}} · Instagram @{{contacto.instagram}}
+
+## Planes y precios (por mes, en pesos argentinos)
+- {{planes.natacion.nombre}} ({{planes.natacion.precio}}) — presencial en pileta, todos los niveles. 1ª clase de prueba + diagnóstico sin cargo. Corrección en vivo desde el borde de la pileta; trabajo de postura, respiración y coordinación; planificación según tu nivel, desde tus primeros largos hasta aguas abiertas; seguimiento semanal en TrainingPeaks.
+- {{planes.triatlon.nombre}} ({{planes.triatlon.precio}}) — a distancia, de Sprint a Ironman. El más elegido, con seguimiento humano 1 a 1. Natación, ciclismo y running en un solo plan adaptado a tus horarios reales; reestructuración semanal por WhatsApp ante viajes, falta de tiempo o cansancio; estrategia de carrera (ritmos, transiciones T1/T2, lectura del circuito); análisis de tus entrenamientos con criterio de entrenador y atleta con 32 años de experiencia.
+- {{planes.running.nombre}} ({{planes.running.precio}}) — a distancia, de tus primeros 10K a maratón. Planificación personalizada con ajuste semanal; rutinas según tu punto de partida y tus días disponibles; trabajo progresivo de resistencia, cambios de ritmo y fuerza para evitar lesiones; estrategia de ritmos para el día de la carrera; monitoreo en TrainingPeaks con devolución humana directa.
+
+## Resultados de atletas (testimonios en el sitio)
+- Primer Ironman 70.3 en San Juan tras empezar triatlón en diciembre de 2023.
+- Clasificación al Mundial de Niza 2026 y 2.º puesto de categoría en IRONMAN 70.3 Cap Cana.
+- 3.er puesto general en Triatlón Olímpico.
+- Cuatro triatlones en cuatro meses partiendo de bloqueos psicológicos.
+
+## Enlaces
+- Sitio: https://www.sztriateam.com/
+- Planes y precios: https://www.sztriateam.com/#servicios
+- Testimonios: https://www.sztriateam.com/#testimonios
+- Preguntas frecuentes: https://www.sztriateam.com/#preguntas
+- Contacto: https://www.sztriateam.com/#contacto
+- Dejar una reseña en Google: https://g.page/r/CT3oTpspmBdZECE/review

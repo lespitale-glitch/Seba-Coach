@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- =============================================
+         META ESENCIALES
+    ============================================= -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Google Analytics 4 (ID {{sitio.ga4}}, cuenta de Leandro) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{sitio.ga4}}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{sitio.ga4}}');
+    </script>
+
+    <!-- Título y descripción optimizados para SEO (Traducibles por JS) -->
+    <title data-i18n="hero.seoTitle">
+      Sebastián Zamperoni | Entrenador de Triatlón, Running y Natación — Buenos
+      Aires
+    </title>
+    <meta
+      name="description"
+      content="Sebastián Zamperoni, SZ Tria Team: natación presencial en Vicente López y planes de triatlón y running a distancia por TrainingPeaks desde {{precio_desde}}/mes."
+    />
+
+    <!-- Canonical. Hreflang "en" se agrega cuando exista la versión /en/
+         en su propia URL (hoy el inglés lo cambia JS en la misma URL). -->
+    <link rel="canonical" href="https://www.sztriateam.com/" />
+
+    <!-- =============================================
+         GEO / LOCALIZACIÓN
+    ============================================= -->
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Vicente López, Buenos Aires, Argentina" />
+
+    <!-- =============================================
+         OPEN GRAPH (Facebook, WhatsApp, Instagram)
+    ============================================= -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="SZ Tria Team" />
+    <meta property="og:url" content="https://www.sztriateam.com/" />
+    <meta
+      property="og:title"
+      content="Sebastián Zamperoni | Entrenador de Triatlón, Running y Natación"
+    />
+    <meta
+      property="og:description"
+      content="Natación presencial en Vicente López (1ª clase de prueba sin cargo) y planes de triatlón y running a distancia por TrainingPeaks, desde {{precio_desde}} por mes."
+    />
+    <meta
+      property="og:image"
+      content="https://www.sztriateam.com/img/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sebastián Zamperoni — Entrenador SZ Tria Team"
+    />
+
+    <!-- =============================================
+         TWITTER / X CARD
+    ============================================= -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Sebastián Zamperoni | Entrenador de Triatlón, Running y Natación"
+    />
+    <meta
+      name="twitter:description"
+      content="Natación presencial en Vicente López y planes de triatlón y running a distancia por TrainingPeaks, desde {{precio_desde}} por mes."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.sztriateam.com/img/og-image.jpg"
+    />
+
+<!-- =============================================
+         FAVICON (archivos reales: Google no usa íconos "data:")
+    ============================================= -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png?v=2" />
+    <!-- Logo de la intro: se precarga para que aparezca entero desde el primer cuadro -->
+    <link rel="preload" as="image" href="/img/sz-mark.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/sz-texto-3l.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/icono-natacion.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/icono-ciclismo.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/icono-running.webp" type="image/webp" />
+
+    <!-- =============================================
+         SCHEMA.ORG — DATOS ESTRUCTURADOS OPTIMIZADOS
+    ============================================= -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.sztriateam.com/#person",
+            "name": "Sebastián Zamperoni",
+            "jobTitle": "Profesor de Educación Física y entrenador de triatlón, running y natación",
+            "description": "Entrenador especializado en natación, running, ciclismo y triatlón con más de 32 años de experiencia y finisher de varios Ironman 70.3. Profesor de Educación Física. Gestión y monitoreo en TrainingPeaks. Fundador de SZ Tria Team.",
+            "url": "https://www.sztriateam.com",
+            "image": "https://www.sztriateam.com/img/Seba1.webp",
+            "telephone": "+{{contacto.whatsapp}}",
+            "email": "{{contacto.email}}",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Buenos Aires",
+              "addressCountry": "AR"
+            },
+            "sameAs": [
+              "https://www.instagram.com/{{contacto.instagram}}"
+            ],
+            "knowsAbout": [
+              "Triatlón",
+              "Running",
+              "Natación",
+              "Ciclismo",
+              "Endurance",
+              "Maratón",
+              "Media maratón",
+              "Ironman 70.3",
+              "Aguas abiertas",
+              "TrainingPeaks",
+              "Preparación física"
+            ]
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://www.sztriateam.com/#business",
+            "name": "SZ Tria Team — Sebastián Zamperoni",
+            "logo": "https://www.sztriateam.com/img/sz-logo.png",
+            "description": "Entrenamiento técnico de natación presencial en el Club Banco Nación (Vicente López) y planes de triatlón y running a distancia, personalizados y con seguimiento en TrainingPeaks.",
+            "url": "https://www.sztriateam.com",
+            "telephone": "+{{contacto.whatsapp}}",
+            "email": "{{contacto.email}}",
+            "image": "https://www.sztriateam.com/img/og-image.jpg",
+            "priceRange": "$$",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:00",
+                "closes": "18:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:00",
+                "closes": "14:00"
+              }
+            ],
+            "areaServed": [
+              { "@type": "Place", "name": "Vicente López, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "La Lucila, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "Martínez, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "Carapachay, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "Munro, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "Villa Adelina, Provincia de Buenos Aires" },
+              { "@type": "Place", "name": "Núñez, Ciudad Autónoma de Buenos Aires" },
+              { "@type": "Place", "name": "Belgrano, Ciudad Autónoma de Buenos Aires" },
+              { "@type": "Place", "name": "Saavedra, Ciudad Autónoma de Buenos Aires" },
+              { "@type": "Country", "name": "Argentina" }
+            ],
+            "founder": {
+              "@id": "https://www.sztriateam.com/#person"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Vicente López",
+              "addressRegion": "Provincia de Buenos Aires",
+              "addressCountry": "AR"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Planes y precios de entrenamiento",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "{{planes.natacion.nombre}}",
+                    "description": "Clases presenciales en pileta para todos los niveles, en el Club Banco Nación ({{ubicacion.direccion}}, Vicente López), lunes y viernes de 7 a 8 h. Primera clase de prueba con diagnóstico sin cargo. Seguimiento en TrainingPeaks.",
+                    "availableAtOrFrom": {
+                      "@type": "Place",
+                      "name": "Club Banco Nación — sede Zufriategui",
+                      "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "{{ubicacion.direccion}}",
+                        "addressLocality": "Vicente López",
+                        "addressRegion": "Provincia de Buenos Aires",
+                        "addressCountry": "AR"
+                      }
+                    }
+                  },
+                  "price": "{{planes.natacion.precio_num}}",
+                  "priceCurrency": "ARS",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "{{planes.natacion.precio_num}}",
+                    "priceCurrency": "ARS",
+                    "unitText": "mes"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "{{planes.triatlon.nombre}}",
+                    "description": "Plan a distancia de natación, ciclismo y running, de Sprint a Ironman, con seguimiento humano 1 a 1, reestructuración semanal por WhatsApp y estrategia de carrera."
+                  },
+                  "price": "{{planes.triatlon.precio_num}}",
+                  "priceCurrency": "ARS",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "{{planes.triatlon.precio_num}}",
+                    "priceCurrency": "ARS",
+                    "unitText": "mes"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "{{planes.running.nombre}}",
+                    "description": "Plan a distancia de tus primeros 10K a maratón, con planificación personalizada, ajuste semanal y monitoreo en TrainingPeaks."
+                  },
+                  "price": "{{planes.running.precio_num}}",
+                  "priceCurrency": "ARS",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "{{planes.running.precio_num}}",
+                    "priceCurrency": "ARS",
+                    "unitText": "mes"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sztriateam.com/#website",
+            "url": "https://www.sztriateam.com",
+            "name": "SZ Tria Team",
+            "description": "Entrenador de triatlón, running y natación en Buenos Aires",
+            "inLanguage": [
+              "es-AR",
+              "en-US"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.sztriateam.com/#faq",
+            "inLanguage": "es-AR",
+            "mainEntity": [
+{{FAQ_SCHEMA}}
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- =============================================
+         FONTS Y RECURSOS EXTERNOS
+    ============================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700;1,800&family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- =============================================
+         CSS DEL PROYECTO
+    ============================================= -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/sobre.css" />
+    <link rel="stylesheet" href="css/servicios.css" />
+    <link rel="stylesheet" href="css/trainingpeaks.css" />
+    <link rel="stylesheet" href="css/testimonios.css" />
+    <link rel="stylesheet" href="css/galeria.css" />
+    <link rel="stylesheet" href="css/faq.css" />
+    <link rel="stylesheet" href="css/contacto.css" />
+  </head>
+  <body>
+    <!-- =========================================
+       NAVBAR Y HERO (BLOQUE HEADER COMPLETO)
+  ========================================= -->
+    <header class="header" id="inicio">
+      <nav class="navbar" id="navbar">
+        <div class="navbar__inner">
+          <!-- Logo SZ (Apuntando a #hero para consistencia) -->
+          <a href="#hero" class="navbar__logo">
+            <img class="navbar__logo-svg" src="/img/sz-mark.webp" width="46" height="46" alt="" aria-hidden="true" />
+            <span class="navbar__logo-text">
+              <span data-i18n="navbar.brandFirstName">SEBASTIÁN</span
+              ><strong data-i18n="navbar.brandLastName">ZAMPERONI</strong>
+            </span>
+          </a>
+
+          <!-- Enlaces de navegación — Con el botón de idioma adentro y apuntando a #hero -->
+          <ul class="navbar__links" id="navLinks">
+            <li>
+              <a
+                href="#inicio"
+                class="navbar__link active"
+                data-i18n="navbar.home"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="#sobre" class="navbar__link" data-i18n="navbar.about"
+                >Sobre mí</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="navbar__link" data-i18n="navbar.plans"
+                >Planes y precios</a
+              >
+            </li>
+            <li>
+              <a
+                href="#testimonios"
+                class="navbar__link"
+                data-i18n="navbar.testimonials"
+                >Opiniones</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contacto"
+                class="navbar__link"
+                data-i18n="navbar.contact"
+                >Contacto</a
+              >
+            </li>
+
+            <!-- Botón de idioma integrado al flujo del menú -->
+            <li class="navbar__lang-item">
+              <button id="langToggle" class="lang-btn" data-lang="es">
+                <i class="bi bi-globe"></i>
+                <span id="langLabel" data-i18n="navbar.language">EN</span>
+              </button>
+            </li>
+
+            <li>
+              <a
+                href="#contacto"
+                class="btn btn--cta navbar__cta"
+                data-i18n="navbar.startNow"
+                >Empezá ahora</a
+              >
+            </li>
+          </ul>
+
+          <!-- Botón Hamburguesa (Mantiene el control visual en móviles) -->
+          <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- =========================================
+         SECCIÓN 1 — HERO (CONEXIÓN PERFECTA)
+    ========================================= -->
+      <section class="hero" id="hero">
+        <div class="hero__bg">
+          <img
+            src="img/principal2_g.webp"
+            alt="Atleta corriendo al amanecer"
+            class="hero__img"
+            width="854"
+            height="1280"
+            fetchpriority="high"
+          />
+          <div class="hero__overlay"></div>
+          <div class="hero__diagonal"></div>
+        </div>
+
+        <div class="hero__content">
+          <!-- Disciplinas -->
+          <div class="hero__disciplines">
+            <span
+              ><i class="bi bi-water"></i>
+              <span data-i18n="hero.disciplines.swimming">Natación</span></span
+            >
+            <span class="sep">·</span>
+            <span
+              ><i class="bi bi-person-walking"></i>
+              <span data-i18n="hero.disciplines.running">Running</span></span
+            >
+            <span class="sep">·</span>
+            <span
+              ><i class="bi bi-bicycle"></i>
+              <span data-i18n="hero.disciplines.cycling">Ciclismo</span></span
+            >
+            <span class="sep">·</span>
+            <span
+              ><i class="bi bi-diagram-3"></i>
+              <span data-i18n="hero.disciplines.triathlon">Triatlón</span></span
+            >
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__title-seo" data-i18n="hero.seoTitle">
+              Sebastián Zamperoni — Entrenador de triatlón, running y natación
+              en Buenos Aires
+            </span>
+            <span class="hero__title-visual">
+              <span data-i18n="hero.visualTitleLineOne">Entrenamiento real</span
+              ><br />
+              <em
+                ><span
+                  class="hero__title_line"
+                  data-i18n="hero.visualTitleEmphasisLineOne"
+                  id="hero__title-visual.line"
+                  >para desafíos</span
+                ><br /><span
+                  class="hero__title_line"
+                  data-i18n="hero.visualTitleEmphasisLineTwo"
+                  >extraordinarios.</span
+                ></em
+              >
+            </span>
+          </h1>
+
+          <p class="hero__subtitle">
+            <span data-i18n="hero.subtitleLineOne"
+              >Preparación en natación, running, ciclismo y triatlón</span
+            ><br class="hero__br" />
+            <span data-i18n="hero.subtitleLineTwo"
+              >de la mano de un entrenador que entiende tus tiempos.</span
+            >
+          </p>
+
+          <!-- Badge SZ Tria Team -->
+          <div class="hero__team-badge">
+            <img class="hero__badge-svg" src="/img/sz-mark.webp" width="30" height="30" alt="" aria-hidden="true" />
+            <span data-i18n="hero.teamName">TRIA TEAM</span>
+          </div>
+
+          <div class="hero__ctas">
+            <a href="#servicios" class="btn btn--primary"
+              ><i class="bi bi-arrow-right-circle"></i>
+              <span data-i18n="hero.viewPlans">Ver planes</span></a
+            >
+            <a href="#sobre" class="btn btn--ghost"
+              ><i class="bi bi-person-circle"></i>
+              <span data-i18n="hero.meetCoach">Conocer al entrenador</span></a
+            >
+          </div>
+
+          <!-- Stats -->
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <strong data-i18n="hero.stats.athletesValue">+200</strong
+              ><span data-i18n="hero.stats.athletesLabel"
+                >Atletas entrenados</span
+              >
+            </div>
+            <div class="hero__stat-sep"></div>
+            <div class="hero__stat">
+              <strong data-i18n="hero.stats.finishesValue">+30</strong
+              ><span data-i18n="hero.stats.finishesLabel"
+                >Finishes larga distancia</span
+              >
+            </div>
+            <div class="hero__stat-sep"></div>
+            <div class="hero__stat">
+              <strong data-i18n="hero.stats.experienceValue">+32 años</strong
+              ><span data-i18n="hero.stats.experienceLabel"
+                >de experiencia</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <a href="#sobre" class="hero__scroll" aria-label="Ver más">
+          <i class="bi bi-chevron-double-down"></i>
+        </a>
+      </section>
+    </header>
+
+    <main>
+      <!-- =========================================
+         SECCIÓN 2 — SOBRE SEBASTIÁN
+    ========================================= -->
+      <section class="sobre" id="sobre">
+        <div class="container">
+          <div class="sobre__layout">
+            <!-- Columna izquierda: foto + credenciales -->
+            <div class="sobre__visual">
+              <div class="sobre__img-wrap">
+                <img
+                  src="img/Seba1.webp"
+                  alt="Sebastián Zamperoni — Entrenador de triatlón"
+                  class="sobre__img"
+                  loading="lazy"
+                  width="1280"
+                  height="853"
+                />
+                <!-- Overlay con nombre -->
+                <div class="sobre__img-tag">
+                  <img class="sobre__tag-svg" src="/img/sz-mark.webp" width="34" height="34" alt="" aria-hidden="true" />
+                  <div>
+                    <strong data-i18n="about.imageTag.name"
+                      >Sebastián Zamperoni</strong
+                    >
+                    <span data-i18n="about.imageTag.role"
+                      >Profesor y entrenador · SZ Tria Team</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Credenciales como badges verticales -->
+              <div class="sobre__creds">
+                <div class="sobre__cred">
+                  <i class="bi bi-award-fill"></i>
+                  <div>
+                    <strong data-i18n="about.credentials.certified.title"
+                      >Entrenador certificado</strong
+                    >
+                    <span data-i18n="about.credentials.certified.description"
+                      >Especialización en deportes de resistencia</span
+                    >
+                  </div>
+                </div>
+                <div class="sobre__cred">
+                  <i class="bi bi-trophy-fill"></i>
+                  <div>
+                    <strong data-i18n="about.credentials.finishes.title"
+                      >+30 finishes en larga distancia</strong
+                    >
+                    <span data-i18n="about.credentials.finishes.description"
+                      >Atleta activo en competencias nacionales e
+                      internacionales</span
+                    >
+                  </div>
+                </div>
+                <div class="sobre__cred">
+                  <i class="bi bi-people-fill"></i>
+                  <div>
+                    <strong data-i18n="about.credentials.athletes.title"
+                      >+200 atletas entrenados</strong
+                    >
+                    <span data-i18n="about.credentials.athletes.description"
+                      >Desde principiantes hasta competidores de élite
+                      amateur</span
+                    >
+                  </div>
+                </div>
+                <div class="sobre__cred">
+                  <i class="bi bi-laptop"></i>
+                  <div>
+                    <strong data-i18n="about.credentials.trainingPeaks.title"
+                      >Gestión y monitoreo en TrainingPeaks</strong
+                    >
+                    <span
+                      data-i18n="about.credentials.trainingPeaks.description"
+                      >Plataforma líder en planificación de resistencia</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: texto -->
+            <div class="sobre__content">
+              <p class="eyebrow">
+                <i class="bi bi-person-circle"></i>
+                <span data-i18n="about.eyebrow">Sobre mí</span>
+              </p>
+              <h2 class="section-title sobre__title">
+                <span data-i18n="about.titleLineOne">Un entrenador que</span
+                ><br /><em data-i18n="about.titleEmphasis"
+                  >compite y entiende.</em
+                >
+              </h2>
+
+              <p class="sobre__texto" data-i18n="about.paragraphOne">
+                Soy Sebastián Zamperoni, profesor y entrenador certificado con
+                más de 32 años dedicados al deporte de resistencia. No solo
+                entreno atletas — compito con ellos. Eso me da una perspectiva
+                real que va más allá de la teoría.
+              </p>
+              <p class="sobre__texto" data-i18n="about.paragraphTwo">
+                A lo largo de mi carrera como entrenador y atleta, participé en
+                innumerables triatlones de todas las distancias, tanto
+                nacionales como internacionales, logrando podios y posiciones en
+                el top ten de las clasificaciones generales. Completé finishes
+                en distancias largas, corrí maratones y dominé aguas abiertas.
+                Sé lo que se siente llegar al kilómetro 35 con las piernas
+                vacías, y también sé exactamente cómo evitarlo.
+              </p>
+              <p class="sobre__texto" data-i18n="about.paragraphThree">
+                Mi método combina planificación basada en datos con
+                acompañamiento humano real. Cada atleta tiene tiempos, contextos
+                y objetivos distintos — mis planes se adaptan a eso, no al
+                revés.
+              </p>
+
+              <!-- Disciplinas con íconos -->
+              <div class="sobre__disciplinas">
+                <div class="sobre__disc">
+                  <i class="bi bi-water"></i>
+                  <span data-i18n="about.disciplines.swimming">Natación</span>
+                </div>
+                <div class="sobre__disc">
+                  <i class="bi bi-person-walking"></i>
+                  <span data-i18n="about.disciplines.running">Running</span>
+                </div>
+                <div class="sobre__disc">
+                  <i class="bi bi-bicycle"></i>
+                  <span data-i18n="about.disciplines.cycling">Ciclismo</span>
+                </div>
+                <div class="sobre__disc">
+                  <i class="bi bi-diagram-3"></i>
+                  <span data-i18n="about.disciplines.triathlon">Triatlón</span>
+                </div>
+              </div>
+
+              <a href="#servicios" class="btn btn--primary">
+                <i class="bi bi-collection"></i>
+                <span data-i18n="about.viewPlans">Ver mis planes</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+         SECCIÓN 3 — PLANES (3 cards)
+    ========================================= -->
+      <section class="servicios" id="servicios">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">
+              <i class="bi bi-collection"></i>
+              <span data-i18n="plans.eyebrow">Programas de entrenamiento</span>
+            </p>
+            <h2 class="section-title" data-i18n="plans.title">
+              Planes y precios
+            </h2>
+            <p class="section-desc" data-i18n="plans.description">
+              Natación presencial en pileta y planes de triatlón y running a
+              distancia, con seguimiento en TrainingPeaks, desde {{precio_desde}} por
+              mes. Cada plan es una hoja de ruta completa hacia tu objetivo.
+            </p>
+          </div>
+
+          <!-- planes principales -->
+          <!-- Planes: texto en español acá; el inglés está en js/data.js (mismas claves data-i18n) -->
+          <div class="cards-grid" id="planesGrid">
+            <article class="svc-card" id="svc-natacion">
+              <div class="svc-card__top">
+                <div class="svc-card__icon "><i class="bi bi-water"></i></div>
+                <span class="svc-card__tag" data-i18n="plan.natacion.tag">PRESENCIAL EN PILETA&nbsp;· TODOS LOS NIVELES</span>
+              </div>
+              <h3 class="svc-card__title" data-i18n="plan.natacion.titulo">{{planes.natacion.titulo_card}}</h3>
+              <p class="svc-card__price"><strong data-i18n="plan.natacion.precio">{{planes.natacion.precio}}</strong> <span data-i18n="plan.global.perMonth">/ mes</span></p>
+              <p class="svc-card__badge"><i class="bi bi-gift" aria-hidden="true"></i> <span data-i18n="plan.natacion.badge">1ª CLASE DE PRUEBA + DIAGNÓSTICO SIN CARGO</span></p>
+              <ul class="svc-card__features">
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.natacion.f1">Corrección en vivo en el borde de la pileta para nadar más cómodo y eficiente</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.natacion.f2">Trabajo técnico de postura, respiración y coordinación en el agua</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.natacion.f3">Planificación adaptada a tu nivel: desde tus primeros largos hasta aguas abiertas</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.natacion.f4">Seguimiento semana a semana en la app TrainingPeaks</span></li>
+              </ul>
+              <a href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20agendar%20la%20clase%20de%20prueba%20de%20nataci%C3%B3n." target="_blank" rel="noopener" class="btn btn--primary svc-card__btn" data-plan="svc-natacion"><i class="bi bi-lightning-charge-fill"></i> <span data-i18n="plan.natacion.btn">AGENDAR CLASE DE PRUEBA</span></a>
+            </article>
+            <article class="svc-card svc-card--premium" id="svc-triatlon">
+              <p class="svc-card__badge svc-card__badge--top"><i class="bi bi-star-fill" aria-hidden="true"></i> <span data-i18n="plan.triatlon.badge">EL MÁS ELEGIDO&nbsp;· SEGUIMIENTO HUMANO 1 A 1</span></p>
+              <div class="svc-card__top">
+                <div class="svc-card__icon svc-card__icon--gold"><i class="bi bi-diagram-3"></i></div>
+                <span class="svc-card__tag" data-i18n="plan.triatlon.tag">A DISTANCIA&nbsp;· DE SPRINT A IRONMAN</span>
+              </div>
+              <h3 class="svc-card__title" data-i18n="plan.triatlon.titulo">{{planes.triatlon.titulo_card}}</h3>
+              <p class="svc-card__price"><strong data-i18n="plan.triatlon.precio">{{planes.triatlon.precio}}</strong> <span data-i18n="plan.global.perMonth">/ mes</span></p>
+              <ul class="svc-card__features">
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.triatlon.f1">Natación, ciclismo y running organizados en un solo plan adaptado a tus horarios reales</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.triatlon.f2">Reestructuración semanal por WhatsApp ante viajes, falta de tiempo o cansancio (cero algoritmos)</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.triatlon.f3">Estrategia de carrera práctica: manejo de ritmos, transiciones (T1/T2) y lectura del circuito</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.triatlon.f4">Análisis de tus entrenamientos con criterio de entrenador y atleta con 32 años de experiencia</span></li>
+              </ul>
+              <a href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20evaluar%20mi%20objetivo%20de%20triatl%C3%B3n%20con%20vos." target="_blank" rel="noopener" class="btn btn--cta svc-card__btn" data-plan="svc-triatlon"><i class="bi bi-lightning-charge-fill"></i> <span data-i18n="plan.triatlon.btn">EVALUAR MI OBJETIVO CON SEBAS</span></a>
+            </article>
+            <article class="svc-card" id="svc-running">
+              <div class="svc-card__top">
+                <div class="svc-card__icon "><i class="bi bi-lightning-charge"></i></div>
+                <span class="svc-card__tag" data-i18n="plan.running.tag">A DISTANCIA&nbsp;· DE TUS PRIMEROS 10K A MARATÓN</span>
+              </div>
+              <h3 class="svc-card__title" data-i18n="plan.running.titulo">{{planes.running.titulo_card}}</h3>
+              <p class="svc-card__price"><strong data-i18n="plan.running.precio">{{planes.running.precio}}</strong> <span data-i18n="plan.global.perMonth">/ mes</span></p>
+              <p class="svc-card__badge"><i class="bi bi-sliders" aria-hidden="true"></i> <span data-i18n="plan.running.badge">PLANIFICACIÓN PERSONALIZADA&nbsp;· AJUSTE SEMANAL</span></p>
+              <ul class="svc-card__features">
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.running.f1">Rutinas adaptadas a tu punto de partida y tus días disponibles para entrenar</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.running.f2">Trabajo progresivo de resistencia, cambios de ritmo y fuerza para evitar lesiones</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.running.f3">Estrategia clara de ritmos para llegar entero y disfrutar el día de la carrera</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="plan.running.f4">Monitoreo de tus sesiones en TrainingPeaks con devolución humana directa</span></li>
+              </ul>
+              <a href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20agendar%20el%20diagn%C3%B3stico%20de%2015%20minutos%20para%20running." target="_blank" rel="noopener" class="btn btn--primary svc-card__btn" data-plan="svc-running"><i class="bi bi-lightning-charge-fill"></i> <span data-i18n="plan.running.btn">AGENDAR DIAGNÓSTICO (15 MIN)</span></a>
+            </article>
+          </div>
+
+          <!-- CTA secundario: "¿No sabés cuál elegir?" -->
+          <div class="servicios__cta-sec">
+            <p data-i18n="plans.ctaQuestion">
+              ¿No sabés cuál plan se adapta mejor a vos?
+            </p>
+            <a href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20no%20s%C3%A9%20qu%C3%A9%20plan%20me%20conviene.%20%C2%BFMe%20ayud%C3%A1s%20a%20elegir%3F" target="_blank" rel="noopener" class="btn btn--ghost" data-plan="ayuda-elegir">
+              <i class="bi bi-whatsapp"></i>
+              <span data-i18n="plans.ctaButton">Consultar por WhatsApp</span>
+            </a>
+            <a href="#preguntas" class="servicios__faq-link">
+              <span data-i18n="plans.faqLink">Preguntas frecuentes</span>
+              <span class="servicios__faq-flecha" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+         SECCIÓN 4 — TRAININGPEAKS
+    ========================================= -->
+      <section class="tp-section" id="trainingpeaks">
+        <div class="container">
+          <div class="tp-box">
+            <!-- Columna izquierda: texto -->
+            <div class="tp-content">
+              <p class="eyebrow">
+                <i class="bi bi-laptop"></i>
+                <span data-i18n="trainingPeaks.eyebrow"
+                  >Plataforma oficial</span
+                >
+              </p>
+              <h2 class="section-title tp-title">
+                <span data-i18n="trainingPeaks.titleLineOne"
+                  >Entrenamos con</span
+                ><br /><em data-i18n="trainingPeaks.titleEmphasis"
+                  >TrainingPeaks</em
+                >
+              </h2>
+              <p class="tp-desc">
+                <span data-i18n="trainingPeaks.description.prefix"
+                  >Todos mis planes se gestionan a través de</span
+                >
+                <strong data-i18n="trainingPeaks.description.brand"
+                  >TrainingPeaks</strong
+                ><span data-i18n="trainingPeaks.description.suffix"
+                  >, la plataforma web y móvil líder mundial diseñada para que
+                  atletas y entrenadores planifiquen, analicen y sigan
+                  entrenamientos de resistencia.</span
+                >
+              </p>
+
+              <ul class="tp-features">
+                <li>
+                  <div class="tp-feat-icon">
+                    <i class="bi bi-calendar2-check"></i>
+                  </div>
+                  <div>
+                    <strong data-i18n="trainingPeaks.features.planning.title"
+                      >Planificación estructurada</strong
+                    >
+                    <span
+                      data-i18n="trainingPeaks.features.planning.description"
+                      >Tu plan semana a semana con cada sesión detallada:
+                      duración, zonas, métricas y objetivos.</span
+                    >
+                  </div>
+                </li>
+                <li>
+                  <div class="tp-feat-icon">
+                    <i class="bi bi-bar-chart-line"></i>
+                  </div>
+                  <div>
+                    <strong data-i18n="trainingPeaks.features.analysis.title"
+                      >Análisis de rendimiento</strong
+                    >
+                    <span
+                      data-i18n="trainingPeaks.features.analysis.description"
+                      >Métricas avanzadas de carga, TSS, CTL y ATL para entender
+                      tu progreso real.</span
+                    >
+                  </div>
+                </li>
+                <li>
+                  <div class="tp-feat-icon"><i class="bi bi-phone"></i></div>
+                  <div>
+                    <strong data-i18n="trainingPeaks.features.mobile.title"
+                      >App móvil siempre disponible</strong
+                    >
+                    <span data-i18n="trainingPeaks.features.mobile.description"
+                      >Accedé desde el celular y sincronizá con Garmin, Wahoo,
+                      Polar y más.</span
+                    >
+                  </div>
+                </li>
+                <li>
+                  <div class="tp-feat-icon">
+                    <i class="bi bi-chat-left-dots"></i>
+                  </div>
+                  <div>
+                    <strong data-i18n="trainingPeaks.features.feedback.title"
+                      >Feedback directo del entrenador</strong
+                    >
+                    <span
+                      data-i18n="trainingPeaks.features.feedback.description"
+                      >Comentá cada sesión y recibís retroalimentación
+                      personalizada.</span
+                    >
+                  </div>
+                </li>
+              </ul>
+
+              <a
+                href="https://www.trainingpeaks.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--tp"
+              >
+                <svg
+                  viewBox="0 0 22 18"
+                  width="18"
+                  height="14"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="0"
+                    y="4"
+                    width="4"
+                    height="10"
+                    rx="0.8"
+                    fill="currentColor"
+                  />
+                  <rect
+                    x="6"
+                    y="0"
+                    width="4"
+                    height="18"
+                    rx="0.8"
+                    fill="currentColor"
+                  />
+                  <rect
+                    x="12"
+                    y="5"
+                    width="4"
+                    height="8"
+                    rx="0.8"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span data-i18n="trainingPeaks.learnMore"
+                  >Conocer TrainingPeaks</span
+                >
+              </a>
+            </div>
+
+            <!-- Columna derecha: mockup -->
+            <div class="tp-visual">
+              <div class="tp-mockup">
+                <div class="tp-mockup__header">
+                  <div class="tp-mockup__dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="tp-mockup__title">
+                    <svg
+                      viewBox="0 0 16 14"
+                      width="12"
+                      height="10"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        x="0"
+                        y="3"
+                        width="3"
+                        height="8"
+                        rx="0.4"
+                        fill="#1E5BC6"
+                      />
+                      <rect
+                        x="4.5"
+                        y="0"
+                        width="3"
+                        height="14"
+                        rx="0.4"
+                        fill="#1E5BC6"
+                      />
+                      <rect
+                        x="9.5"
+                        y="4"
+                        width="3"
+                        height="6"
+                        rx="0.4"
+                        fill="#1E5BC6"
+                      />
+                    </svg>
+                    <span data-i18n="trainingPeaks.dashboard.title"
+                      >TrainingPeaks · Dashboard</span
+                    >
+                  </span>
+                </div>
+                <div class="tp-mockup__body">
+                  <div class="tp-metrics">
+                    <div class="tp-metric">
+                      <span
+                        class="tp-metric__label"
+                        data-i18n="trainingPeaks.dashboard.metrics.ctlLabel"
+                        >CTL (Forma)</span
+                      >
+                      <span
+                        class="tp-metric__val tp-metric__val--blue"
+                        data-i18n="trainingPeaks.dashboard.metrics.ctlValue"
+                        >82</span
+                      >
+                    </div>
+                    <div class="tp-metric">
+                      <span
+                        class="tp-metric__label"
+                        data-i18n="trainingPeaks.dashboard.metrics.atlLabel"
+                        >ATL (Fatiga)</span
+                      >
+                      <span
+                        class="tp-metric__val tp-metric__val--pink"
+                        data-i18n="trainingPeaks.dashboard.metrics.atlValue"
+                        >94</span
+                      >
+                    </div>
+                    <div class="tp-metric">
+                      <span
+                        class="tp-metric__label"
+                        data-i18n="trainingPeaks.dashboard.metrics.tsbLabel"
+                        >TSB (Estado)</span
+                      >
+                      <span
+                        class="tp-metric__val tp-metric__val--white"
+                        data-i18n="trainingPeaks.dashboard.metrics.tsbValue"
+                        >−12</span
+                      >
+                    </div>
+                  </div>
+                  <div class="tp-week">
+                    <p
+                      class="tp-week__label"
+                      data-i18n="trainingPeaks.dashboard.weeklyLoad"
+                    >
+                      Carga semanal — Semana 14
+                    </p>
+                    <div class="tp-bars">
+                      <div class="tp-bar">
+                        <div class="tp-bar__fill" style="height: 55%"></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.monday"
+                          >L</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div
+                          class="tp-bar__fill tp-bar__fill--rest"
+                          style="height: 10%"
+                        ></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.tuesday"
+                          >M</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div class="tp-bar__fill" style="height: 80%"></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.wednesday"
+                          >Mi</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div class="tp-bar__fill" style="height: 65%"></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.thursday"
+                          >J</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div
+                          class="tp-bar__fill tp-bar__fill--rest"
+                          style="height: 15%"
+                        ></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.friday"
+                          >V</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div
+                          class="tp-bar__fill tp-bar__fill--long"
+                          style="height: 100%"
+                        ></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.saturday"
+                          >S</span
+                        >
+                      </div>
+                      <div class="tp-bar">
+                        <div
+                          class="tp-bar__fill tp-bar__fill--rest"
+                          style="height: 5%"
+                        ></div>
+                        <span data-i18n="trainingPeaks.dashboard.days.sunday"
+                          >D</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tp-today">
+                    <div class="tp-today__header">
+                      <i class="bi bi-calendar-check"></i>
+                      <span data-i18n="trainingPeaks.dashboard.today.title"
+                        >Sesión de hoy</span
+                      >
+                      <span
+                        class="tp-today__badge"
+                        data-i18n="trainingPeaks.dashboard.today.discipline"
+                        >Natación</span
+                      >
+                    </div>
+                    <p
+                      class="tp-today__desc"
+                      data-i18n="trainingPeaks.dashboard.today.description"
+                    >
+                      Técnica de brazada · 2.400m · Zona 2 · 65 min
+                    </p>
+                    <div class="tp-today__progress">
+                      <div class="tp-today__bar" style="width: 68%"></div>
+                    </div>
+                    <div class="tp-today__meta">
+                      <span
+                        ><i class="bi bi-clock"></i>
+                        <span
+                          data-i18n="trainingPeaks.dashboard.today.completed"
+                          >44 min completados</span
+                        ></span
+                      >
+                      <span
+                        class="tp-today__pct"
+                        data-i18n="trainingPeaks.dashboard.today.progress"
+                        >68%</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tp-badges">
+                <span class="tp-badge"
+                  ><i class="bi bi-watch"></i>
+                  <span data-i18n="trainingPeaks.integrations.garmin"
+                    >Garmin</span
+                  ></span
+                >
+                <span class="tp-badge"
+                  ><i class="bi bi-phone"></i>
+                  <span data-i18n="trainingPeaks.integrations.wahoo"
+                    >Wahoo</span
+                  ></span
+                >
+                <span class="tp-badge"
+                  ><i class="bi bi-heart-pulse"></i>
+                  <span data-i18n="trainingPeaks.integrations.polar"
+                    >Polar</span
+                  ></span
+                >
+                <span class="tp-badge"
+                  ><i class="bi bi-activity"></i>
+                  <span data-i18n="trainingPeaks.integrations.strava"
+                    >Strava</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+         SECCIÓN 5 — TESTIMONIOS (Carrusel Dinámico)
+    ========================================= -->
+      <section class="testimonios" id="testimonios">
+        <div class="container">
+          <div class="section-head section-head--light">
+            <p class="eyebrow">
+              <i class="bi bi-chat-quote"></i>
+              <span data-i18n="testimonials.eyebrow">Voces reales</span>
+            </p>
+            <h2 class="section-title">
+              <span data-i18n="testimonials.titleLineOne">Lo que dicen</span
+              ><br /><em data-i18n="testimonials.titleEmphasis">mis atletas</em>
+            </h2>
+            <p class="section-desc" data-i18n="testimonials.description">
+              Resultados concretos, historias reales. Deslizá para ver más.
+            </p>
+          </div>
+
+          <!-- Viewport del carrusel -->
+          <div class="testi-carousel">
+            <!-- Testimonios: para agregar uno, copiá un <article> y sumá sus claves en inglés en js/data.js -->
+            <div class="testi-track" id="testiTrack">
+              <article class="testi-card">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/juan_fernando.webp" alt="Juan Fernando" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Juan Fernando</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.juan.disciplina">Triatlón</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.juan.cita">Llegué a Sebastián con más miedos e impedimentos psicológicos que no me dejaban pasar de nivel. Gracias a su paciencia, enseñanza y su forma de ser, hizo que yo desbloqueara mi cabeza y ya haya hecho 4 triatlones en 4 meses, y ahora apuntando a mucho más.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.juan.logro">Cuatro triatlones en cuatro meses</span></div>
+              </article>
+              <article class="testi-card testi-card--highlight">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/ximena.webp" alt="Ximena" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Ximena</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.ximena.disciplina">Triatlón 70.3 · Maratón</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.ximena.cita">Vengo del hockey y empecé triatlón en diciembre de 2023. En pocos meses, Sebas logró ver en mí un potencial que yo todavía no podía imaginar. En abril de 2025 ya estaba cruzando la meta de mi primer Ironman 70.3 en San Juan. Más allá de su planificación profesional impecable, valoro muchísimo su capacidad para acompañar, motivar y sacar lo mejor de cada atleta.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.ximena.logro">Ironman 70.3 en San Juan</span></div>
+              </article>
+              <article class="testi-card">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/alan.webp" alt="Alan" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Alan</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.alan.disciplina">Triatlón</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.alan.cita">Nos conocemos desde hace 20 años... Yo dejé de entrenar estos últimos 8 años y, cuando quise volver, no dudé en hablarle. porqué sabía que iba a respetar un proceso acorde y que, además de ser un gran entrenador, es una excelente persona.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.alan.logro">Volvió al triatlón después de más de 10 años</span></div>
+              </article>
+              <article class="testi-card">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/nacho.webp" alt="Nacho" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Nacho</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.nacho.disciplina">Triatlón · 70.3</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.nacho.cita">Sebastián está siempre pendiente del resultado de los entrenamientos; la consulta y el feedback son permanentes. El resultado es un programa que se adapta a tus necesidades y la seguridad de sentirte acompañado en el proceso.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.nacho.logro">Clasificación al Mundial de Niza 2026 - 2.º puesto en su categoría en el IRONMAN 70.3 Cap Cana</span></div>
+              </article>
+              <article class="testi-card">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/felipe.webp" alt="Felipe" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Felipe</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.felipe.disciplina">Triatlón · 70.3</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.felipe.cita">Gran entrenador y gran persona. De manera súper responsable me llevó de la nada a completar dos 70.3 y tres olímpicos con pocos meses de entrenamiento. Los planes están buenos y, si hay alguna duda, Seba está siempre a mano respondiendo con toda su experiencia en deportes de resistencia.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.felipe.logro">Dos 70.3 y tres olímpicos con pocos meses de entrenamiento</span></div>
+              </article>
+              <article class="testi-card testi-card--highlight">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/cristian.webp" alt="Cristian" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Cristian</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.cristian.disciplina">Natación · Aguas abiertas</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.cristian.cita">Mi nombre es Cristian Fernández, soy nadador de aguas abiertas y triatleta. [...] Entreno con Seba desde mediados de 2024 y, desde el principio, hubo muy buena comunicación y conexión. El trabajo que ha hecho Seba ha sido excelente; fui mejorando muchísimo con el correr del tiempo [...]. Siento que evolucioné muchísimo en todas las disciplinas, logrando bajar mis tiempos personales y obteniendo excelentes resultados. Hoy estoy preparando un gran reto: una travesía de 10 km de aguas abiertas [...] y también el gran objetivo del año: bajar las 5 horas en el Ironman 70.3 de Cozumel. ¡Muchas gracias, Seba! ¡Vamos por más!</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.cristian.logro">Triatlón Olímpico - 3.º puesto Gral.</span></div>
+              </article>
+              <article class="testi-card testi-card--highlight">
+                <div class="testi-card__top">
+                  <div class="testi-card__avatar"><img src="img/testimonios/lucas.webp" alt="Lucas" loading="lazy" width="80" height="80" /></div>
+                  <div class="testi-card__meta">
+                    <strong>Lucas</strong>
+                    <span><i class="bi bi-trophy"></i> <span data-i18n="testi.lucas.disciplina">Triatlón · 70.3</span></span>
+                  </div>
+                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                </div>
+                <blockquote class="testi-card__quote">"<span data-i18n="testi.lucas.cita">Entreno con Seba desde hace varios años y siempre logré alcanzar mis objetivos en carreras de calle y triatlones, mejorando año a año los tiempos y sin lesiones. Más allá de su gran predisposición y la calidad de los planes, lo que realmente lo distingue es su interés genuino por la persona detrás del atleta, entendiendo los tiempos y motivaciones de cada alumno para sacar su mejor versión.</span>"</blockquote>
+                <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.lucas.logro">Finisher IRONMAN 70.3</span></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Controles: prev · dots · next + contador -->
+          <div class="testi-controls">
+            <button class="testi-btn testi-btn--prev" aria-label="Anterior">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <div class="testi-dots"></div>
+            <span class="testi-counter"
+              >1 / 5</span
+            >
+            <button class="testi-btn testi-btn--next" aria-label="Siguiente">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+                  <!-- Reseñas en Google: botón (celular) + QR (compu/tablet) -->
+          <div class="testi-resena">
+            <div class="testi-resena__texto">
+              <p class="testi-resena__titulo" data-i18n="reviews.title">¿Ya entrenás conmigo?</p>
+              <p class="testi-resena__desc" data-i18n="reviews.desc">Dejá tu opinión en Google: ayuda a otros atletas a encontrarme.</p>
+              <a href="https://g.page/r/CT3oTpspmBdZECE/review" target="_blank" rel="noopener" class="btn btn--ghost testi-resena__btn" data-resena>
+                <i class="bi bi-google"></i>
+                <span data-i18n="reviews.button">Dejá tu reseña</span>
+              </a>
+            </div>
+            <figure class="testi-resena__qr">
+              <img src="/img/qr-resena-google.svg" width="132" height="132" alt="Código QR para dejar una reseña en Google" data-i18n-alt="reviews.qrAlt" loading="lazy" />
+              <figcaption data-i18n="reviews.qrCaption">Escaneá con tu celular</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+             SECCIÓN 6 — GALERÍA
+        ========================================= -->
+      <div class="galeria__grid" id="galeriaGrid">
+        <!-- Galería: para agregar una foto, copiá un <figure>; alt y epígrafe en inglés van en js/data.js -->
+        <figure class="galeria__item galeria__item--wide">
+          <img src="img/principal_m.webp" alt="Atleta cruzando la meta en triatlón" data-i18n-alt="galeria.alt.principal" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.principal">Mundial · 70.3</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/corredor.webp" alt="Corredor en maratón" data-i18n-alt="galeria.alt.corredor" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.corredor">Triatlón · T1</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/ciclismo1.webp" alt="Ciclista en carrera" data-i18n-alt="galeria.alt.ciclismo" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.ciclismo">70.3 · San Juan</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/pileta.webp" alt="Nadadores en pileta" data-i18n-alt="galeria.alt.pileta" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.pileta">Alumnos · Pileta técnica</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/aguas_abiertas.webp" alt="Grupo nadando en lago" data-i18n-alt="galeria.alt.aguas" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.aguas">Saliendo del agua · T1</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/planificacion.webp" alt="Plan de entrenamiento" data-i18n-alt="galeria.alt.plan" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.plan">Planificación</span></figcaption>
+        </figure>
+        <figure class="galeria__item">
+          <img src="img/galeria/equipamiento.webp" alt="Equipamiento de natación" data-i18n-alt="galeria.alt.equipamiento" loading="lazy" width="600" height="450" />
+          <figcaption><i class="bi bi-camera-fill"></i> <span data-i18n="galeria.caption.equipamiento">Equipamiento · Técnica</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- =========================================
+         SECCIÓN — PREGUNTAS FRECUENTES
+         Si cambiás una respuesta, cambiala también en el schema FAQPage del <head> y en js/data.js (inglés)
+    ========================================= -->
+      <section class="faq" id="preguntas">
+        <div class="container">
+          <div class="section-head section-head--light">
+            <p class="eyebrow">
+              <i class="bi bi-question-circle"></i>
+              <span data-i18n="faq.eyebrow">Preguntas frecuentes</span>
+            </p>
+            <h2 class="section-title">
+              <span data-i18n="faq.titleLineOne">Todo lo que</span
+              ><br /><em data-i18n="faq.titleEmphasis">necesitás saber</em>
+            </h2>
+          </div>
+          <div class="faq__list">
+{{FAQ_HTML}}          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+         SECCIÓN 7 — CONTACTO (simplificado)
+    ========================================= -->
+      <section class="contacto" id="contacto">
+        <div class="contacto__layout">
+          <!-- Panel izquierdo -->
+          <div class="contacto__info">
+            <div class="contacto__info-top">
+              <p class="eyebrow">
+                <i class="bi bi-send-check"></i>
+                <span data-i18n="contact.eyebrow">Hablemos</span>
+              </p>
+              <h2 class="section-title">
+                <span data-i18n="contact.titleLineOne">Tu próximo</span
+                ><br /><em data-i18n="contact.titleEmphasis"
+                  >desafío empieza acá.</em
+                >
+              </h2>
+              <p class="contacto__desc">
+                <span data-i18n="contact.descriptionLineOne"
+                  >Completá el formulario y te respondo en menos de 24hs.</span
+                ><br />
+                <span data-i18n="contact.descriptionLineTwo"
+                  >La primera consulta es siempre gratuita.</span
+                >
+              </p>
+            </div>
+
+            <ul class="contacto__data">
+              <li>
+                <i class="bi bi-geo-alt-fill"></i>
+                <div>
+                  <strong data-i18n="contact.details.location.label"
+                    >Ubicación</strong
+                  ><span data-i18n="contact.details.location.value"
+                    >Pileta: {{ubicacion.direccion}}, Vicente López&nbsp;· Planes online en todo el país</span
+                  >
+                </div>
+              </li>
+              <li>
+                <i class="bi bi-whatsapp"></i>
+                <div>
+                  <strong data-i18n="contact.details.whatsapp.label"
+                    >WhatsApp</strong
+                  ><span data-i18n="contact.details.whatsapp.value"
+                    >{{contacto.whatsapp_visible}}</span
+                  >
+                </div>
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill"></i>
+                <div>
+                  <strong data-i18n="contact.details.email.label">Email</strong
+                  ><span data-i18n="contact.details.email.value"
+                    >{{contacto.email}}</span
+                  >
+                </div>
+              </li>
+              <li>
+                <i class="bi bi-instagram"></i>
+                <div>
+                  <strong data-i18n="contact.details.instagram.label"
+                    >Instagram</strong
+                  ><span data-i18n="contact.details.instagram.value"
+                    >@{{contacto.instagram}}</span
+                  >
+                </div>
+              </li>
+            </ul>
+
+            <!-- ENLACES DE REDES SOCIALES EN CONTACTO -->
+            <div class="contacto__redes">
+              <a
+                href="https://www.instagram.com/{{contacto.instagram}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="social-btn"
+              >
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a
+                href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20hacer%20una%20consulta."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                class="social-btn"
+              >
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <!-- YouTube deshabilitado temporalmente de forma elegante -->
+              <a
+                href="javascript:void(0);"
+                onclick="alert('¡Canal de YouTube próximamente!')"
+                aria-label="YouTube"
+                class="social-btn"
+                style="opacity: 0.5; cursor: not-allowed"
+              >
+                <i class="bi bi-youtube"></i>
+              </a>
+              <!-- Icono de actividad apuntando al perfil de Strava (Reemplazá con su link real si lo tenés) -->
+              <a
+                href="https://www.strava.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Strava"
+                class="social-btn"
+              >
+                <i class="bi bi-activity"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel derecho: formulario simplificado (4 campos + 2 selectores) -->
+          <div class="contacto__form-wrap">
+            <form
+              class="form"
+              id="coachForm"
+              data-endpoint="{{sitio.url_consultas}}"
+              method="POST"
+             
+            >
+              <!-- TRAMPA PARA BOTS (HONEYPOT): Completamente invisible para humanos -->
+              <div style="display: none; overflow: hidden" aria-hidden="true">
+                <label for="campo_trampa"
+                  >No llenar este campo si sos humano:</label
+                >
+                <input
+                  type="text"
+                  id="campo_trampa"
+                  name="campo_trampa"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <h3 class="form__title" data-i18n="contact.form.title">
+                Enviá tu consulta
+              </h3>
+
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="nombre" class="form__label">
+                    <i class="bi bi-person"></i>
+                    <span data-i18n="contact.form.nameLabel">Nombre</span>
+                    <span>*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    class="form__input"
+                    placeholder="Juan Pérez"
+                    data-i18n-placeholder="contact.form.namePlaceholder"
+                    required
+                  />
+                </div>
+                <div class="form__group">
+                  <label for="contacto_via" class="form__label">
+                    <i class="bi bi-phone"></i>
+                    <span data-i18n="contact.form.phoneLabel"
+                      >WhatsApp / Teléfono</span
+                    >
+                    <span>*</span>
+                  </label>
+                  <div class="form__tel">
+                    <select id="codigo_pais" name="pais" class="form__input form__select form__tel-pais" aria-label="Código de país">
+                      <option value="54" selected>AR +54</option>
+                      <option value="598">UY +598</option>
+                      <option value="56">CL +56</option>
+                      <option value="595">PY +595</option>
+                      <option value="591">BO +591</option>
+                      <option value="55">BR +55</option>
+                      <option value="34">ES +34</option>
+                      <option value="1">US +1</option>
+                      <option value="otro">Otro</option>
+                    </select>
+                    <input
+                      type="tel"
+                      id="contacto_via"
+                      name="telefono"
+                      class="form__input"
+                      placeholder="11 1234-5678"
+                      data-i18n-placeholder="contact.form.phonePlaceholder"
+                      inputmode="tel"
+                      autocomplete="tel-national"
+                      required
+                    />
+                  </div>
+                  <small class="form__hint" data-i18n="contact.form.phoneHint">Incluí el código de área</small>
+                </div>
+              </div>
+
+              <div class="form__group">
+                <label for="email" class="form__label">
+                  <i class="bi bi-envelope"></i>
+                  <span data-i18n="contact.form.emailLabel">Email</span>
+                  <span>*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form__input"
+                  placeholder="juan@email.com"
+                  data-i18n-placeholder="contact.form.emailPlaceholder"
+                  required
+                />
+              </div>
+
+              <div class="form__group">
+                <label for="objetivo" class="form__label">
+                  <i class="bi bi-bullseye"></i>
+                  <span data-i18n="contact.form.goalLabel"
+                    >¿Cuál es tu próximo objetivo?</span
+                  >
+                  <span>*</span>
+                </label>
+                <select
+                  id="objetivo"
+                  name="objetivo"
+                  class="form__input form__select"
+                  required
+                >
+                  <option
+                    value=""
+                    disabled
+                    selected
+                    data-i18n="contact.form.goalOptions.placeholder"
+                  >
+                    Seleccioná tu meta
+                  </option>
+                  <option
+                    value="svc-natacion"
+                    data-i18n="contact.form.goalOptions.swimming"
+                  >
+                    {{planes.natacion.nombre}} (presencial)
+                  </option>
+                  <option
+                    value="svc-triatlon"
+                    data-i18n="contact.form.goalOptions.triathlon"
+                  >
+                    {{planes.triatlon.nombre}} (Short / 70.3 / Ironman)
+                  </option>
+                  <option
+                    value="svc-running"
+                    data-i18n="contact.form.goalOptions.running"
+                  >
+                    {{planes.running.nombre}} (Calle / Trail)
+                  </option>
+                  <option
+                    value="base"
+                    data-i18n="contact.form.goalOptions.other"
+                  >
+                    Otro objetivo / Consulta general
+                  </option>
+                </select>
+              </div>
+
+              <!-- Radio: ¿Entrenás actualmente? -->
+              <fieldset class="form__fieldset">
+                <legend class="form__label">
+                  <i class="bi bi-activity"></i>
+                  <span data-i18n="contact.form.currentTrainingLabel"
+                    >¿Entrenás actualmente?</span
+                  >
+                </legend>
+                <div class="form__radios form__radios--row">
+                  <label class="form__radio-label">
+                    <input
+                      type="radio"
+                      name="entrena"
+                      value="si"
+                      required
+                    />
+                    <span class="form__radio-custom"></span>
+                    <span data-i18n="contact.form.trainingOptions.yes">Sí</span>
+                  </label>
+                  <label class="form__radio-label">
+                    <input
+                      type="radio"
+                      name="entrena"
+                      value="no"
+                      required
+                    />
+                    <span class="form__radio-custom"></span>
+                    <span data-i18n="contact.form.trainingOptions.no"
+                      >No, quiero empezar</span
+                    >
+                  </label>
+                  <label class="form__radio-label">
+                    <input
+                      type="radio"
+                      name="entrena"
+                      value="irregular"
+                      required
+                    />
+                    <span class="form__radio-custom"></span>
+                    <span data-i18n="contact.form.trainingOptions.irregular"
+                      >Irregular</span
+                    >
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form__group">
+                <label for="comentario" class="form__label">
+                  <i class="bi bi-chat-left-text"></i>
+                  <span data-i18n="contact.form.commentLabel"
+                    >¿Algo más que quieras contarme?</span
+                  >
+                </label>
+                <textarea
+                  id="comentario"
+                  name="comentario"
+                  class="form__input form__textarea"
+                  rows="3"
+                  placeholder="Experiencia previa, disponibilidad horaria, lesiones..."
+                  data-i18n-placeholder="contact.form.commentPlaceholder"
+                ></textarea>
+              </div>
+
+              <!-- Verificación anti-bots (Cloudflare Turnstile) -->
+              <div class="form__captcha cf-turnstile" data-sitekey="{{sitio.turnstile_sitekey}}" data-theme="dark" data-size="flexible"></div>
+
+              <div class="form__actions">
+                <button type="submit" class="btn btn--cta btn--submit">
+                  <i class="bi bi-send-fill"></i>
+                  <span data-i18n="contact.form.submit">Enviar consulta</span>
+                </button>
+                <button type="reset" class="btn btn--ghost">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                  <span data-i18n="contact.form.reset">Limpiar</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================
+       FOOTER
+  ========================================= -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#inicio" class="navbar__logo">
+            <img class="footer__logo-svg" src="/img/sz-mark.webp" width="46" height="46" alt="" aria-hidden="true" />
+            <span class="navbar__logo-text"
+              ><span data-i18n="footer.brandFirstName">SEBASTIÁN</span
+              ><strong data-i18n="footer.brandLastName">ZAMPERONI</strong></span
+            >
+          </a>
+          <p>
+            <span data-i18n="footer.descriptionLineOne"
+              >Profesor y entrenador · SZ Tria Team</span
+            ><br /><span data-i18n="footer.descriptionLineTwo"
+              >Natación · Running · Ciclismo · Triatlón</span
+            >
+          </p>
+          <span class="footer__tp-note">
+            <svg
+              viewBox="0 0 16 14"
+              width="13"
+              height="11"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="0" y="3" width="3" height="8" rx="0.4" fill="#1E5BC6" />
+              <rect
+                x="4.5"
+                y="0"
+                width="3"
+                height="14"
+                rx="0.4"
+                fill="#1E5BC6"
+              />
+              <rect
+                x="9.5"
+                y="4"
+                width="3"
+                height="6"
+                rx="0.4"
+                fill="#1E5BC6"
+              />
+            </svg>
+            <span data-i18n="footer.trainingPeaksNote"
+              >Planes gestionados por TrainingPeaks</span
+            >
+          </span>
+          <!-- ENLACES DE REDES SOCIALES EN FOOTER -->
+          <div class="footer__redes">
+            <a
+              href="https://www.instagram.com/{{contacto.instagram}}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a
+              href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20hacer%20una%20consulta."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <i class="bi bi-whatsapp"></i>
+            </a>
+            <!-- YouTube deshabilitado temporalmente -->
+            <a
+              href="javascript:void(0);"
+              onclick="alert('¡Canal de YouTube próximamente!')"
+              aria-label="YouTube"
+              style="opacity: 0.5; cursor: not-allowed"
+            >
+              <i class="bi bi-youtube"></i>
+            </a>
+            <!-- Strava -->
+            <a
+              href="https://www.strava.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Strava"
+            >
+              <i class="bi bi-activity"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer.navigation.title">Navegación</h4>
+          <ul>
+            <li>
+              <a href="#inicio" data-i18n="footer.navigation.home">Inicio</a>
+            </li>
+            <li>
+              <a href="#sobre" data-i18n="footer.navigation.about">Sobre mí</a>
+            </li>
+            <li>
+              <a href="#servicios" data-i18n="footer.navigation.plans"
+                >Planes</a
+              >
+            </li>
+            <li>
+              <a
+                href="#trainingpeaks"
+                data-i18n="footer.navigation.trainingPeaks"
+                >TrainingPeaks</a
+              >
+            </li>
+            <li>
+              <a href="#testimonios" data-i18n="footer.navigation.testimonials"
+                >Opiniones</a
+              >
+            </li>
+            <li>
+              <a href="#preguntas" data-i18n="footer.navigation.faq"
+                >Preguntas frecuentes</a
+              >
+            </li>
+            <li>
+              <a href="https://g.page/r/CT3oTpspmBdZECE/review" target="_blank" rel="noopener" data-resena data-i18n="footer.navigation.review"
+                >Dejá tu reseña</a
+              >
+            </li>
+            <li>
+              <a href="#contacto" data-i18n="footer.navigation.contact"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer.plans.title">Planes</h4>
+          <ul>
+            <li>
+              <a
+                href="#contacto"
+                data-plan="svc-natacion"
+                data-i18n="footer.plans.swimming"
+                >{{planes.natacion.nombre}}</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contacto"
+                data-plan="svc-triatlon"
+                data-i18n="footer.plans.triathlon"
+                >{{planes.triatlon.nombre}}</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contacto"
+                data-plan="svc-running"
+                data-i18n="footer.plans.running"
+                >{{planes.running.nombre}}</a
+              >
+            </li>
+            <li>
+              <a href="#contacto" data-i18n="footer.plans.freeConsultation"
+                >Consulta gratuita</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__cta">
+          <p class="footer__cta-text" data-i18n="footer.ctaQuestion">
+            ¿Listo para el próximo desafío?
+          </p>
+          <a href="#contacto" class="btn btn--cta">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span data-i18n="footer.ctaButton">Empezá hoy</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>
+          © <span id="anioActual">2026</span>
+          <span data-i18n="footer.copyright">Sebastián Zamperoni · SZ Tria Team · Todos los derechos reservados</span>
+        </p>
+        <p style="font-size: 13px; opacity: 0.85">
+          <span data-i18n="footer.designedWithPrefix">Diseñado con</span>
+          <i class="bi bi-heart-fill" style="color: #F1427F"></i>
+          <span data-i18n="footer.designedWithSuffix"
+            >para atletas que no se rinden x</span
+          >
+          <!-- Firma LES.ar: para cambiar el destino, editá solo el href (ej.: https://www.instagram.com/les.ar.digital/) -->
+          <a
+            class="les-firma"
+            href="https://wa.me/5491162229591?text=Hola%20LES.ar%2C%20vi%20el%20sitio%20sztriateam.com%20y%20quiero%20consultar%20por%20un%20proyecto"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar a LES.ar por WhatsApp"
+            ><span class="les-firma__prompt" aria-hidden="true">&gt;</span
+            ><span class="les-firma__texto">LES<span class="les-firma__punto">.</span>ar</span
+            ><span class="les-firma__cursor" aria-hidden="true"></span
+          ></a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Cambiamos esto para habilitar el uso de importaciones limpias -->
+    <script type="module" src="js/main.js"></script>
+    <!-- Botón flotante WhatsApp -->
+    <a
+      href="https://wa.me/{{contacto.whatsapp}}?text=Hola%20Sebas%21%20Vi%20tu%20web%20y%20quiero%20hacer%20una%20consulta."
+      target="_blank"
+      rel="noopener"
+      class="whatsapp-float"
+      aria-label="Contactar por WhatsApp"
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </body>
+</html>

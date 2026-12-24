@@ -17,6 +17,8 @@ AddCharset UTF-8 .txt .xml .html .css .js .json
 
   # ---- Bloquear archivos internos del repo ----
   RewriteRule ^(prompts|DO_NOT_UPLOAD_HERE)$ - [F,L]
+  # Plantillas y generador (no son parte de la web publicada)
+  RewriteRule ^(fuente(/.*)?|cliente\.json|generar\.py|LEEME\.md)$ - [F,L]
 
   # ---- Forzar HTTPS ----
   RewriteCond %{HTTPS} !=on

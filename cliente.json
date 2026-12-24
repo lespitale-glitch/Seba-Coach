@@ -1,0 +1,116 @@
+{
+  "sitio": {
+    "dominio": "https://www.sztriateam.com",
+    "ga4": "G-25LPGC75M2",
+    "turnstile_sitekey": "0x4AAAAAAG9Ifgu5gLdP_rqx",
+    "url_consultas": "https://script.google.com/macros/s/AKfycbx8FzpzXhcwsK49LV3hnHxQ9pA1TqnIhLH5h7SPaeJdYLJk9LZq7D1e0ZRyhtR8G3h7kQ/exec"
+  },
+  "contacto": {
+    "whatsapp": "5491157463710",
+    "whatsapp_visible": "+54 9 11 5746 3710",
+    "email": "sebaszampe@gmail.com",
+    "instagram": "sebastianzamperoni"
+  },
+  "ubicacion": {
+    "direccion": "Zufriategui 1251"
+  },
+  "planes": {
+    "natacion": {
+      "nombre": "Entrenamiento Técnico de Natación",
+      "titulo_card": "Entrenamiento Técnico<br />de Natación",
+      "precio": 50000
+    },
+    "triatlon": {
+      "nombre": "Preparación Triatlón Integral",
+      "titulo_card": "Preparación<br />Triatlón Integral",
+      "precio": 65000
+    },
+    "running": {
+      "nombre": "Plan de Entrenamiento de Running",
+      "titulo_card": "Plan de Entrenamiento<br />de Running",
+      "precio": 50000
+    }
+  },
+  "faq": [
+    {
+      "id": "1",
+      "abierta": true,
+      "pregunta": "¿El entrenamiento es online o presencial?",
+      "respuesta": "Depende del plan. El entrenamiento técnico de natación es presencial en pileta, en el <a href=\"https://clubbanconacion.org.ar/\" target=\"_blank\" rel=\"noopener\">Club Banco Nación</a> (sede Zufriategui, Vicente López; pileta descubierta en verano y cubierta en invierno) los lunes y viernes de 7 a 8 h. Los planes de triatlón y running son a distancia: tu plan se arma y se sigue en TrainingPeaks, con devolución directa sobre cada sesión.",
+      "pregunta_en": "Is the training online or in person?",
+      "respuesta_en": "It depends on the plan. Technical swim training is in person at the pool, at <a href=\"https://clubbanconacion.org.ar/\" target=\"_blank\" rel=\"noopener\">Club Banco Nación</a> (Zufriategui venue, Vicente López; outdoor pool in summer, indoor in winter) on Mondays and Fridays from 7 to 8 a.m. The triathlon and running plans are remote: your plan is built and tracked in TrainingPeaks, with direct feedback on every session."
+    },
+    {
+      "id": "2",
+      "abierta": false,
+      "pregunta": "¿Cuánto cuesta el entrenamiento?",
+      "respuesta": "La preparación de triatlón (natación, ciclismo y running) cuesta {{planes.triatlon.precio}} por mes. El entrenamiento técnico de natación cuesta {{planes.natacion.precio}} y el plan de running, {{planes.running.precio}} por mes.",
+      "pregunta_en": "How much does coaching cost?",
+      "respuesta_en": "Triathlon preparation (swimming, cycling and running) costs {{planes.triatlon.precio_en}} per month. Technical swim training costs {{planes.natacion.precio_en}} and the running plan {{planes.running.precio_en}} per month."
+    },
+    {
+      "id": "3",
+      "abierta": false,
+      "pregunta": "¿Necesito experiencia previa?",
+      "respuesta": "No. Los planes se adaptan a cualquier nivel: inicial, avanzado o profesional. Desde tu primera carrera hasta clasificar a un mundial.",
+      "pregunta_en": "Do I need previous experience?",
+      "respuesta_en": "No. Plans are adapted to any level: beginner, advanced or professional. From your first race to qualifying for a world championship."
+    },
+    {
+      "id": "9",
+      "abierta": false,
+      "pregunta": "¿Puedo entrenar solo running, sin hacer triatlón?",
+      "respuesta": "Sí. El plan de running es 100 % a distancia y se arma a tu medida, desde tus primeros 10K hasta la media maratón (21K) o la maratón (42K). Lo planifico con el mismo criterio que uso en triatlón: progresión gradual y prevención de lesiones.",
+      "pregunta_en": "Can I train for running only, without doing triathlon?",
+      "respuesta_en": "Yes. The running plan is 100% remote and tailored to you, from your first 10K to a half marathon (21K) or a marathon (42K). I plan it with the same approach I use in triathlon: gradual progression and injury prevention."
+    },
+    {
+      "id": "8",
+      "abierta": false,
+      "pregunta": "¿Puedo probar antes de empezar?",
+      "respuesta": "Sí. En natación, la primera clase de prueba con diagnóstico es sin cargo. Para triatlón y running, escribime por WhatsApp para evaluar tu objetivo y agendar un diagnóstico de 15 minutos.",
+      "pregunta_en": "Can I try before I start?",
+      "respuesta_en": "Yes. For swimming, the first trial class with an assessment is free of charge. For triathlon and running, message me on WhatsApp to assess your goal and book a 15-minute assessment."
+    },
+    {
+      "id": "4",
+      "abierta": false,
+      "pregunta": "¿Cómo funciona el entrenamiento a distancia?",
+      "respuesta": "Recibís tu plan semana a semana en TrainingPeaks, con cada sesión detallada: duración, zonas y objetivos. La app se sincroniza con relojes Garmin, Wahoo y Polar y con Strava, y podés comentar cada sesión para recibir feedback personalizado.",
+      "pregunta_en": "How does remote coaching work?",
+      "respuesta_en": "You get your plan week by week in TrainingPeaks, with every session detailed: duration, zones and goals. The app syncs with Garmin, Wahoo and Polar watches and with Strava, and you can comment on each session to get personalized feedback."
+    },
+    {
+      "id": "10",
+      "abierta": false,
+      "pregunta": "¿En qué se diferencia de una app o un plan hecho con inteligencia artificial?",
+      "respuesta": "No uso plantillas ni planes automáticos. Cada semana reviso cómo te fue y ajusto el plan yo mismo según tu cansancio, tu trabajo y tus imprevistos, con contacto directo por WhatsApp. Soy profesor de Educación Física, tengo más de 32 años en el deporte de resistencia y terminé varios Ironman 70.3.",
+      "pregunta_en": "How is this different from an app or an AI-generated plan?",
+      "respuesta_en": "I don't use templates or automatic plans. Every week I review how it went and adjust your plan myself based on your fatigue, your work and any setbacks, with direct contact on WhatsApp. I'm a Physical Education teacher, I have over 32 years in endurance sports and I've finished several Ironman 70.3 races."
+    },
+    {
+      "id": "5",
+      "abierta": false,
+      "pregunta": "¿Puedo entrenar con vos si no vivo en Buenos Aires?",
+      "respuesta": "Sí. Los planes de triatlón y running son a distancia, así que podés entrenar desde cualquier lugar. Solo el entrenamiento técnico de natación es presencial, en Vicente López (Gran Buenos Aires).",
+      "pregunta_en": "Can I train with you if I don't live in Buenos Aires?",
+      "respuesta_en": "Yes. The triathlon and running plans are remote, so you can train from anywhere. Only technical swim training is in person, in Vicente López (Greater Buenos Aires)."
+    },
+    {
+      "id": "6",
+      "abierta": false,
+      "pregunta": "¿Para qué carreras preparás?",
+      "respuesta": "Triatlón (Sprint, Short, 70.3 e Ironman), running (10K, media maratón, maratón y trail) y natación en pileta y aguas abiertas.",
+      "pregunta_en": "What races do you prepare athletes for?",
+      "respuesta_en": "Triathlon (Sprint, Short, 70.3 and Ironman), running (10K, half marathon, marathon and trail) and pool and open water swimming."
+    },
+    {
+      "id": "7",
+      "abierta": false,
+      "pregunta": "¿Cómo empiezo?",
+      "respuesta": "Escribime por WhatsApp o completá el formulario contándome tu objetivo, tu experiencia y tu disponibilidad, y armamos tu plan.",
+      "pregunta_en": "How do I get started?",
+      "respuesta_en": "Message me on WhatsApp or fill out the form telling me your goal, experience and availability, and we'll build your plan."
+    }
+  ]
+}

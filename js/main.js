@@ -413,9 +413,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ================================================ */
   const form = document.getElementById('coachForm');
   // Dirección del script de Google (Apps Script) que recibe las consultas
-  const URL_CONSULTAS = 'https://script.google.com/macros/s/AKfycbx8FzpzXhcwsK49LV3hnHxQ9pA1TqnIhLH5h7SPaeJdYLJk9LZq7D1e0ZRyhtR8G3h7kQ/exec';
   const cargaPagina = Date.now();
   if (form) {
+    // La dirección del script viene en el HTML (data-endpoint), que se genera desde cliente.json
+    const URL_CONSULTAS = form.dataset.endpoint;
+    if (!URL_CONSULTAS) console.error('[form] ✘ Falta data-endpoint en el formulario');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const btn = form.querySelector('[type="submit"]');
@@ -612,7 +614,7 @@ document.addEventListener('DOMContentLoaded', () => {
     a.addEventListener('click', () => medir('clic_resena', { ubicacion: a.closest('footer') ? 'footer' : 'testimonios' }));
   });
 
-  document.querySelectorAll('a[href*="wa.me/5491157463710"]').forEach(a => {
+  document.querySelectorAll('a[href*="wa.me/"]:not(.les-firma)').forEach(a => {
     a.addEventListener('click', () => {
       const plan = a.dataset.plan || (a.classList.contains('whatsapp-float') ? 'boton-flotante' : 'general');
       medir('contacto_whatsapp', { plan });
