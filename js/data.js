@@ -227,7 +227,7 @@ export const elementosATraducir = {
     "footer.plans.freeConsultation": "Free consultation",
     "footer.ctaQuestion": "READY FOR THE NEXT CHALLENGE?",
     "footer.ctaButton": "START TODAY",
-    "footer.copyright": "© 2026 Sebastián Zamperoni · SZ Tria Team · All rights reserved",
+    "footer.copyright": "Sebastián Zamperoni · SZ Tria Team · All rights reserved",
     "footer.designedWithPrefix": "Designed with",
     "footer.designedWithSuffix": "for athletes who never give up x",
 

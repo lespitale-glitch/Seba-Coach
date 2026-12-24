@@ -533,6 +533,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ================================================
        HERO: contadores animados (0 → número real)
     ================================================ */
+  // Año del pie de página: se actualiza solo cada 1° de enero
+  const anioActual = document.getElementById('anioActual');
+  if (anioActual) anioActual.textContent = new Date().getFullYear();
+
   const contadores = document.querySelectorAll('.hero__stat strong');
   const animarContador = (el) => {
     const original = el.textContent.trim();          // ej: "+32 años"
