@@ -628,3 +628,36 @@
     right: 1.25rem;
   }
 }
+
+/* ===== Firma LES.ar (pie de página) ===== */
+.les-firma {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 3px;
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: inherit;
+  line-height: 1;          /* no agranda la altura del renglón */
+  vertical-align: baseline;
+}
+.les-firma__prompt,
+.les-firma__punto { color: #10B981; }
+.les-firma__texto { color: #FFFFFF; }
+.les-firma__cursor {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.92em;
+  background: #10B981;
+  transform: translateY(1px);
+  animation: lesCursorBlink 1.4s ease-in-out infinite;
+}
+@keyframes lesCursorBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .les-firma__cursor { animation: none; opacity: 1; }
+}

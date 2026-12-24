@@ -230,7 +230,6 @@ export const elementosATraducir = {
     "footer.copyright": "© 2026 Sebastián Zamperoni · SZ Tria Team · All rights reserved",
     "footer.designedWithPrefix": "Designed with",
     "footer.designedWithSuffix": "for athletes who never give up x",
-    "footer.designer": "LeaSpi",
 
     // === TRADUCCIONES DE LA GALERÍA (INGLÉS) ===
     "galeria.caption.principal": "World Championship · 70.3",
