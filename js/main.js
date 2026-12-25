@@ -543,6 +543,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Botón flotante de WhatsApp: cuando se ve la última franja del pie, sube por encima
+  const botonWa = document.querySelector('.whatsapp-float');
+  const piePagina = document.querySelector('.footer__bottom');
+  if (botonWa && piePagina && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      document.documentElement.style.setProperty('--alto-pie', piePagina.offsetHeight + 'px');
+      botonWa.classList.toggle('whatsapp-float--sobre-pie', e.isIntersecting);
+    }).observe(piePagina);
+  }
+
   // Año del pie de página: se actualiza solo cada 1° de enero
   const anioActual = document.getElementById('anioActual');
   if (anioActual) anioActual.textContent = new Date().getFullYear();
