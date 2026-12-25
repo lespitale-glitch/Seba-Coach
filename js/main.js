@@ -535,6 +535,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ================================================
        HERO: contadores animados (0 → número real)
     ================================================ */
+  // WhatsApp: el mensaje prearmado se agrega recién al hacer clic,
+  // así al pasar el mouse el navegador muestra solo wa.me/número
+  document.querySelectorAll('a[data-wa-text]').forEach(a => {
+    a.addEventListener('click', () => {
+      a.href = a.href.split('?')[0] + '?text=' + a.dataset.waText;
+    });
+  });
+
   // Año del pie de página: se actualiza solo cada 1° de enero
   const anioActual = document.getElementById('anioActual');
   if (anioActual) anioActual.textContent = new Date().getFullYear();
