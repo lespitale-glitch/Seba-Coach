@@ -20,25 +20,12 @@ export const elementosATraducir = {
     "navbar.startNow": "Start Now",
 
     // Hero
-    "hero.disciplines.swimming": "SWIMMING",
-    "hero.disciplines.running": "RUNNING",
-    "hero.disciplines.cycling": "CYCLING",
-    "hero.disciplines.triathlon": "TRIATHLON",
     "hero.seoTitle": "SEBASTIAN ZAMPERONI — TRIATHLON, RUNNING AND SWIMMING COACH IN BUENOS AIRES",
-    "hero.visualTitleLineOne": "REAL TRAINING",
-    "hero.visualTitleEmphasisLineOne": "FOR EXTRAORDINARY",
-    "hero.visualTitleEmphasisLineTwo": "CHALLENGES.",
-    "hero.subtitleLineOne": "Preparation in swimming, running, cycling and triathlon",
-    "hero.subtitleLineTwo": "by the hand of a coach who understands your schedule.",
-    "hero.teamName": "TRIA TEAM",
+    "hero.service": "<em>Triathlon, running and swimming</em> coach in Buenos Aires",
+    "hero.titleLineOne": "Reach your",
+    "hero.titleLineTwo": "goal.",
+    "hero.alt": "Swimmer training freestyle in the pool wearing a wetsuit",
     "hero.viewPlans": "VIEW PLANS",
-    "hero.meetCoach": "MEET THE COACH",
-    "hero.stats.athletesValue": "+200",
-    "hero.stats.athletesLabel": "ATHLETES TRAINED",
-    "hero.stats.finishesValue": "+30",
-    "hero.stats.finishesLabel": "LONG DISTANCE FINISHES",
-    "hero.stats.experienceValue": "+32 years",
-    "hero.stats.experienceLabel": "OF EXPERIENCE",
 
     // Sobre Mí
     "about.eyebrow": "ABOUT ME",
@@ -62,7 +49,6 @@ export const elementosATraducir = {
     // === ESTAS 4 LÍNEAS FALTABAN EN INGLÉS ===
     "about.disciplines.swimming": "Swimming",
     "about.disciplines.running": "Running",
-    "about.disciplines.cycling": "Cycling",
     "about.disciplines.triathlon": "Triathlon",
 
     // Planes Cabecera

@@ -532,9 +532,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ================================================ */
   mostrarSugerenciaIngles();
 
-  /* ================================================
-       HERO: contadores animados (0 → número real)
-    ================================================ */
   // WhatsApp: el mensaje prearmado se agrega recién al hacer clic,
   // así al pasar el mouse el navegador muestra solo wa.me/número
   document.querySelectorAll('a[data-wa-text]').forEach(a => {
@@ -557,71 +554,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const anioActual = document.getElementById('anioActual');
   if (anioActual) anioActual.textContent = new Date().getFullYear();
 
-  const contadores = document.querySelectorAll('.hero__stat strong');
-  const animarContador = (el) => {
-    const original = el.textContent.trim();          // ej: "+32 años"
-    const match = original.match(/^(\D*)(\d+)(.*)$/);
-    if (!match) return;
-    const [, antes, numero, despues] = match;
-    const final = parseInt(numero, 10);
-    const duracion = 1400;
-    const inicio = performance.now();
-    let ultimo = '';
-    const paso = (ahora) => {
-      if (ultimo && el.textContent !== ultimo) return;   // cambió el idioma: dejo el texto nuevo
-      const t = Math.min((ahora - inicio) / duracion, 1);
-      const valor = Math.round(final * (1 - Math.pow(1 - t, 3)));   // arranca rápido y frena al final
-      ultimo = antes + valor + despues;
-      el.textContent = ultimo;
-      if (t < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  };
-  const arrancarContadores = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Arranca cuando el número se ve en pantalla (en celu están más abajo)
-    const io = new IntersectionObserver((entradas) => {
-      entradas.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        e.target.classList.remove('contador-pendiente');
-        animarContador(e.target);
-        console.log('[hero] Contador animado:', e.target.textContent);
-      });
-    }, { threshold: 0.3 });
-    contadores.forEach((el) => { el.classList.add('contador-pendiente'); io.observe(el); });
-  };
-  if (contadores.length) {
-    // Espera a que termine la intro animada (si se está mostrando)
-    if (document.body.classList.contains('intro-done')) arrancarContadores();
-    else {
-      const obs = new MutationObserver(() => {
-        if (document.body.classList.contains('intro-done')) { obs.disconnect(); arrancarContadores(); }
-      });
-      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    }
-  }
-
   /* ================================================
-       HERO: parallax suave (el fondo baja más lento que el texto)
+       HERO: escena espacial (cada capa se mueve distinto = profundidad)
+       Compu: sigue al mouse. Celular: se mueve sola y responde al dedo.
     ================================================ */
-  const heroBg = document.querySelector('.hero__bg');
-  const quiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Solo en compu (mouse + pantalla ancha). En celu/tablet el scroll táctil lo hace ver a saltos.
-  const esCompu = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches;
-  if (!esCompu) console.log('[hero] Parallax desactivado (celular/tablet)');
-  if (heroBg && !quiereMenosMovimiento && esCompu) {
-    let pendiente = false;
-    const moverFondo = () => {
-      pendiente = false;
-      const y = window.scrollY;
-      if (y > window.innerHeight * 1.2) return;           // fuera del hero: no hace falta
-      heroBg.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
-    };
-    window.addEventListener('scroll', () => {
-      if (!pendiente) { pendiente = true; requestAnimationFrame(moverFondo); }
+  const hero = document.getElementById('hero');
+  const capasHero = hero && [
+    // [elemento, cuánto se mueve (px), escala] — negativo = hacia el lado contrario (más cerca)
+    [hero.querySelector('.hero__capa--fondo'), 9, 1.05],
+    [hero.querySelector('.hero__frase'), 2.5, 1],
+    [hero.querySelector('.hero__capa--sombra'), -5, 1.05],
+    [hero.querySelector('.hero__capa--nadador'), -10, 1.05]
+  ];
+  if (capasHero && capasHero.some(([el]) => !el)) {
+    console.error('[hero] ✘ Falta una capa de la escena: revisar el HTML del hero');
+  } else if (capasHero && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    console.log('[hero] Escena quieta (el usuario pidió menos movimiento)');
+  } else if (capasHero) {
+    let metaX = 0, metaY = 0, x = 0, y = 0, ultimoToque = -Infinity, cuadro = 0;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      metaX = ((e.clientX - r.left) / r.width - 0.5) * 2;    // de -1 a 1
+      metaY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      ultimoToque = performance.now();
     }, { passive: true });
-    console.log('[hero] Parallax activo');
+
+    const mover = (ahora) => {
+      if (ahora - ultimoToque > 1800) {                      // nadie la toca: se mueve sola, despacio
+        metaX = Math.sin(ahora / 1900) * 0.85;
+        metaY = Math.cos(ahora / 2600) * 0.6;
+      }
+      x += (metaX - x) * 0.07;
+      y += (metaY - y) * 0.07;
+      const k = window.innerWidth >= 900 ? 1.7 : 1;
+      capasHero.forEach(([el, px, escala]) => {
+        el.style.transform = `translate3d(${(x * px * k).toFixed(2)}px, ${(y * px * 0.55 * k).toFixed(2)}px, 0) scale(${escala})`;
+      });
+      cuadro = requestAnimationFrame(mover);
+    };
+    // Solo trabaja mientras el hero está en pantalla (no gasta batería)
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(cuadro);
+      if (e.isIntersecting) cuadro = requestAnimationFrame(mover);
+    }).observe(hero);
+    console.log('[hero] ✔ Escena espacial activa');
   }
 
   /* ================================================

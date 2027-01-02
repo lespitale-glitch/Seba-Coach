@@ -154,11 +154,6 @@
   100% { transform: translateY(0%); }
 }
 
-/* Hero entra suavemente después del intro */
-.intro-done .hero__content {
-  animation: heroIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
-}
-
 /* ====================================================
    NAVBAR
 ==================================================== */
@@ -241,15 +236,6 @@ a:hover .footer__logo-svg {
           drop-shadow(0 0 4px rgba(241,66,127,1));
 }
 
-/* Badge "SZ TRIA TEAM" en el hero */
-.hero__badge-svg {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  overflow: visible;
-  filter: drop-shadow(0 0 5px rgba(241,66,127,0.5));
-}
-
 /* Mini logo en la foto "Sobre mí" */
 .sobre__tag-svg {
   width: 34px;
@@ -257,23 +243,6 @@ a:hover .footer__logo-svg {
   flex-shrink: 0;
   overflow: visible;
   filter: drop-shadow(0 0 4px rgba(241,66,127,0.35));
-}
-
-/* ---- Hero team badge ---- */
-.hero__team-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: rgba(241,66,127,0.08);
-  border: 1px solid rgba(241,66,127,0.3);
-  border-radius: var(--r-full);
-  padding: 0.35rem 0.9rem 0.35rem 0.6rem;
-  margin-bottom: 1.25rem;
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--color-pink);
 }
 
 
@@ -358,256 +327,6 @@ a:hover .footer__logo-svg {
 }
 
 /* ====================================================
-   HERO
-==================================================== */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-/* Imagen de fondo */
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero__img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  filter: brightness(0.55);
-  transform-origin: 60% 40%;
-  animation: hero-kenburns 24s ease-in-out infinite alternate;  /* zoom lento (efecto Ken Burns) */
-  will-change: transform;
-}
-/* Parallax: main.js mueve el fondo más lento que el texto al hacer scroll */
-.hero__bg { will-change: transform; }
-
-@keyframes hero-kenburns {
-  from { transform: scale(1.06) translate3d(0, 0, 0); }
-  to   { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__img { animation: none; transform: scale(1.04); }
-}
-
-/* Overlay en capas */
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(6,10,22,0.92) 0%, rgba(8,12,20,0.4) 65%, transparent 100%),
-    linear-gradient(0deg,   rgba(6,10,22,0.65) 0%, transparent 55%);
-}
-
-/* Línea diagonal decorativa */
-.hero__diagonal {
-  position: absolute;
-  top: 0; right: 18%;
-  width: 3px;
-  height: 100%;
-  background: linear-gradient(180deg, transparent 0%, var(--color-orange) 40%, transparent 100%);
-  opacity: 0.35;
-  transform: skewX(-12deg);
-}
-
-/* Contenido */
-.hero__content {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  padding: 9rem var(--sp-md) 5rem 6rem;
-  animation: heroIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
-}
-
-@keyframes heroIn {
-  from { opacity: 0; transform: translateY(32px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Disciplinas eyebrow */
-.hero__disciplines {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-}
-
-.hero__disciplines span {
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.hero__disciplines span i { color: var(--color-orange); font-size: 0.75rem; }
-.hero__disciplines .sep { color: var(--color-orange); font-weight: 900; }
-
-/* H1 */
-.hero__title {
-  font-family: var(--font-display);
-  color: var(--color-white);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
-}
-
-.hero__line {
-  display: block;
- 
-}
-
-.hero__title em.hero__line {
-  font-style: italic;
-  color: var(--color-pink);
-  font-weight: 700;
-  display: block;
-}
-
-/* Subtítulo */
-.hero__subtitle {
-  font-size: 1.15rem;
-  color: rgba(212,207,201,0.75);
-  margin-bottom: 2.5rem;
-  max-width: 480px;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-}
-
-/* CTAs */
-.hero__ctas {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 3rem;
-}
-
-/* Stats */
-.hero__stats {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.hero__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.hero__stat strong {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: var(--color-blue-lt);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.hero__stat span {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.hero__stat-sep {
-  width: 1px; height: 2.8rem;
-  background: var(--color-border);
-}
-
-/* Scroll cue */
-.hero__scroll {
-  position: absolute;
-  bottom: 2rem; left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  color: rgba(255,255,255,0.3);
-  font-size: 1.3rem;
-  animation: scrollBounce 2.2s ease infinite;
-  transition: color var(--t);
-}
-
-.hero__scroll:hover { color: var(--color-pink); }
-
-@keyframes scrollBounce {
-  0%,100% { transform: translateX(-50%) translateY(0); }
-  50%      { transform: translateX(-50%) translateY(8px); }
-}
-
-/* ====================================================
-   RESPONSIVE — home.css
-==================================================== */
-@media (max-width: 1024px) {
-  .hero__content { padding-left: var(--sp-md); }
-}
-
-@media (max-width: 768px) {
-  /* Hero ajustes mobile */
-  .hero__content { padding: 7rem var(--sp-sm) 4rem; max-width: 100%; }
-  .hero__diagonal { display: none; }
-  .hero__subtitle br.hero__br { display: none; }
-  .hero__stats { gap: 1.5rem; }
-}
-
-@media (max-width: 480px) {
-  /* iPhone 14 y similares (390px) */
-  .hero__content { padding: 6rem 1.1rem 3.5rem; }
-  .hero__title { font-size: clamp(1.9rem, 9.5vw, 2.6rem); line-height: 1.0; }
-  .hero__subtitle { font-size: 0.92rem; }
-  .hero__stats { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .hero__stat-sep { display: none; }
-  .hero__ctas { flex-direction: column; }
-  .hero__ctas .btn { width: 100%; justify-content: center; }
-  .hero__team-badge { font-size: 0.6rem; }
-}
-
-@media (max-width: 390px) {
-  .hero__title { font-size: 1.75rem; }
-  .hero__content { padding: 5.5rem 1rem 3rem; }
-}
-
-/* Copete SEO — visible pero pequeño */
-.hero__title-seo {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 0.75rem;
-  font-family: var(--font-body);
-}
-
-/* Título visual — el que ya tenías */
-.hero__title-visual  {
-  display: block;
-  font-size: clamp(2.2rem, 7vw, 6.5rem);
-  font-weight: 900;
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-
-.hero__title_line {
-  color: var(--color-pink)
-  ;
-}
-
-/* ====================================================
    SELECTOR DE IDIOMAS (ES | EN)
 ==================================================== */
 .lang-selector {
@@ -677,7 +396,152 @@ a:hover .footer__logo-svg {
 .lang-btn:hover {
   background: var(--color-orange);
   border-color: var(--color-orange);
+}   /* oculto hasta que arranca el contador */
+
+/* "TRIA TEAM" chico debajo del nombre, alineado a la izquierda */
+.navbar .navbar__logo-text { line-height: 1.25; word-spacing: -0.2em; white-space: nowrap; }
+.navbar__logo-equipo {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  word-spacing: 0;
+  color: rgba(255,255,255,0.65);
 }
-/* Contadores del hero: números de ancho fijo para que no "bailen" al animar */
-.hero__stat strong { font-variant-numeric: tabular-nums; }
-.hero__stat strong.contador-pendiente { opacity: 0; }   /* oculto hasta que arranca el contador */
+/* Celulares angostos: el nombre se achica para no tocar el menú */
+@media (max-width: 400px) {
+  .navbar .navbar__logo-text { font-size: 3.8vw; }
+  .navbar__logo-equipo { font-size: 2.3vw; }
+}
+
+/* ====================================================
+   HERO — escena espacial en capas
+   --u   : unidad del texto (se agranda con la pantalla)
+   --s   : escala de la foto (la foto mide 854 x 1280)
+   --yc  : altura a la que queda el gorro del nadador
+   La foto se acomoda sola para que el gorro tape siempre la palabra.
+==================================================== */
+.hero {
+  --u: calc(100vw / 390);
+  --s: calc(var(--u) * 0.95);
+  --x: calc(var(--u) * -250);
+  --yc: calc(var(--u) * 342);
+  --mx: calc(var(--u) * 17.6);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(var(--u) * 690);
+  background: var(--color-bg);
+  touch-action: pan-y;
+}
+.hero__capa {
+  position: absolute;
+  left: var(--x);
+  top: calc(var(--yc) - var(--s) * 587);
+  width: calc(var(--s) * 854);
+  height: calc(var(--s) * 1280);
+  max-width: none;
+  transform: scale(1.05);
+  transform-origin: 56% 54%;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+.hero__capa--fondo   { z-index: 0; }
+.hero__capa--sombra  { z-index: 3; opacity: 0.75; }
+.hero__capa--nadador { z-index: 4; }
+
+.hero__velo { position: absolute; inset: 0; pointer-events: none; }
+.hero__velo--arriba {
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(6,10,22,0.88) 0,
+    rgba(6,10,22,0.6) calc(var(--yc) - var(--s) * 147),
+    transparent calc(var(--yc) + var(--s) * 13));
+}
+.hero__velo--abajo {
+  z-index: 5;
+  background: linear-gradient(180deg,
+    transparent calc(var(--yc) + var(--s) * 143),
+    rgba(6,12,28,0.72) calc(var(--yc) + var(--s) * 283),
+    var(--color-bg) calc(var(--yc) + var(--s) * 500));
+}
+
+.hero__title { font-family: var(--font-display); color: var(--color-white); }
+.hero__servicio {
+  position: absolute;
+  z-index: 6;
+  left: var(--mx);
+  right: var(--mx);
+  top: calc(var(--u) * 104);
+  font-size: calc(var(--u) * 18);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hero__servicio em { font-style: normal; color: var(--color-pink-lt); }
+
+.hero__frase {
+  position: absolute;
+  z-index: 2;
+  left: var(--mx);
+  top: calc(var(--yc) - var(--u) * 84);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+.hero__frase-1, .hero__frase-2 { display: block; }
+.hero__frase-1 { font-size: calc(var(--u) * 28); margin-bottom: calc(var(--u) * 6); }
+.hero__frase-2 {
+  font-size: calc(var(--u) * 110);
+  font-style: italic;
+  letter-spacing: -0.035em;
+  margin-left: -0.03em;
+  color: var(--color-pink);
+}
+
+.hero__cta {
+  position: absolute;
+  z-index: 6;
+  left: var(--mx);
+  right: var(--mx);
+  top: calc(var(--u) * 564);
+  justify-content: center;
+}
+
+/* Tablet vertical */
+@media (min-width: 601px) and (max-width: 899px) {
+  .hero { --u: calc(100vw / 540); }
+  .hero__cta { right: auto; min-width: 260px; }
+}
+
+/* Compu, tablet acostada y celular acostado */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    --u: min(calc(100vw / 1440), calc((100svh - 90px) / 770));
+    --yc: calc(90px + var(--u) * 297);
+    --mx: max(2rem, calc((100vw - 1240px) / 2 + 2rem));
+    /* El gorro queda sobre el final de la palabra, sin dejar huecos a los costados */
+    --s: max(calc((101.5vw - var(--mx) - var(--u) * 356) / 557), calc(103vw / 854));
+    --x: min(-1.5vw, calc(var(--mx) + var(--u) * 356 - var(--s) * 297));
+    min-height: 340px;
+  }
+  .hero__servicio { top: 96px; font-size: max(15px, calc(var(--u) * 21.5)); }
+  .hero__frase { top: calc(var(--yc) - var(--u) * 203); }
+  .hero__frase-1 { font-size: calc(var(--u) * 64); }
+  .hero__frase-2 { font-size: calc(var(--u) * 240); }
+  .hero__cta { top: auto; right: auto; bottom: calc(var(--u) * 92); min-width: 190px; }
+  .hero__velo--abajo {
+    background: linear-gradient(180deg, transparent 66%, rgba(6,12,28,0.6) 86%, var(--color-bg) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__capa, .hero__frase { will-change: auto; }
+}

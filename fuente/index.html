@@ -274,7 +274,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700;1,800&family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,700;1,900&family=Barlow+Condensed:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -308,8 +308,9 @@
           <a href="#hero" class="navbar__logo">
             <img class="navbar__logo-svg" src="/img/sz-mark.webp" width="46" height="46" alt="" aria-hidden="true" />
             <span class="navbar__logo-text">
-              <span data-i18n="navbar.brandFirstName">SEBASTIÁN</span
-              ><strong data-i18n="navbar.brandLastName">ZAMPERONI</strong>
+              <span data-i18n="navbar.brandFirstName">SEBASTIÁN</span>
+              <strong data-i18n="navbar.brandLastName">ZAMPERONI</strong>
+              <span class="navbar__logo-equipo">Tria Team</span>
             </span>
           </a>
 
@@ -379,120 +380,27 @@
          SECCIÓN 1 — HERO (CONEXIÓN PERFECTA)
     ========================================= -->
       <section class="hero" id="hero">
-        <div class="hero__bg">
-          <img
-            src="img/principal2_g.webp"
-            alt="Atleta corriendo al amanecer"
-            class="hero__img"
-            width="854"
-            height="1280"
-            fetchpriority="high"
-          />
-          <div class="hero__overlay"></div>
-          <div class="hero__diagonal"></div>
-        </div>
+        <!-- Escena en capas (de atrás hacia adelante): fondo → título → sombra → nadador.
+             main.js mueve cada capa distinto y eso da la profundidad. -->
+        <img class="hero__capa hero__capa--fondo" src="/img/hero-fondo.webp" width="854" height="1280" alt="" aria-hidden="true" fetchpriority="high" />
+        <div class="hero__velo hero__velo--arriba"></div>
 
-        <div class="hero__content">
-          <!-- Disciplinas -->
-          <div class="hero__disciplines">
-            <span
-              ><i class="bi bi-water"></i>
-              <span data-i18n="hero.disciplines.swimming">Natación</span></span
-            >
-            <span class="sep">·</span>
-            <span
-              ><i class="bi bi-person-walking"></i>
-              <span data-i18n="hero.disciplines.running">Running</span></span
-            >
-            <span class="sep">·</span>
-            <span
-              ><i class="bi bi-bicycle"></i>
-              <span data-i18n="hero.disciplines.cycling">Ciclismo</span></span
-            >
-            <span class="sep">·</span>
-            <span
-              ><i class="bi bi-diagram-3"></i>
-              <span data-i18n="hero.disciplines.triathlon">Triatlón</span></span
-            >
-          </div>
+        <h1 class="hero__title">
+          <span class="hero__servicio" data-i18n="hero.service">Entrenador de <em>triatlón, running y natación</em> en Buenos Aires</span>
+          <span class="hero__frase">
+            <span class="hero__frase-1" data-i18n="hero.titleLineOne">Alcanzá tu</span>
+            <span class="hero__frase-2" data-i18n="hero.titleLineTwo">meta.</span>
+          </span>
+        </h1>
 
-          <h1 class="hero__title">
-            <span class="hero__title-seo" data-i18n="hero.seoTitle">
-              Sebastián Zamperoni — Entrenador de triatlón, running y natación
-              en Buenos Aires
-            </span>
-            <span class="hero__title-visual">
-              <span data-i18n="hero.visualTitleLineOne">Entrenamiento real</span
-              ><br />
-              <em
-                ><span
-                  class="hero__title_line"
-                  data-i18n="hero.visualTitleEmphasisLineOne"
-                  id="hero__title-visual.line"
-                  >para desafíos</span
-                ><br /><span
-                  class="hero__title_line"
-                  data-i18n="hero.visualTitleEmphasisLineTwo"
-                  >extraordinarios.</span
-                ></em
-              >
-            </span>
-          </h1>
+        <img class="hero__capa hero__capa--sombra" src="/img/hero-sombra.webp" width="854" height="1280" alt="" aria-hidden="true" />
+        <img class="hero__capa hero__capa--nadador" src="/img/hero-nadador.webp" width="854" height="1280" alt="Nadador entrenando crol en la pileta con traje de neoprene" data-i18n-alt="hero.alt" fetchpriority="high" />
+        <div class="hero__velo hero__velo--abajo"></div>
 
-          <p class="hero__subtitle">
-            <span data-i18n="hero.subtitleLineOne"
-              >Preparación en natación, running, ciclismo y triatlón</span
-            ><br class="hero__br" />
-            <span data-i18n="hero.subtitleLineTwo"
-              >de la mano de un entrenador que entiende tus tiempos.</span
-            >
-          </p>
-
-          <!-- Badge SZ Tria Team -->
-          <div class="hero__team-badge">
-            <img class="hero__badge-svg" src="/img/sz-mark.webp" width="30" height="30" alt="" aria-hidden="true" />
-            <span data-i18n="hero.teamName">TRIA TEAM</span>
-          </div>
-
-          <div class="hero__ctas">
-            <a href="#servicios" class="btn btn--primary"
-              ><i class="bi bi-arrow-right-circle"></i>
-              <span data-i18n="hero.viewPlans">Ver planes</span></a
-            >
-            <a href="#sobre" class="btn btn--ghost"
-              ><i class="bi bi-person-circle"></i>
-              <span data-i18n="hero.meetCoach">Conocer al entrenador</span></a
-            >
-          </div>
-
-          <!-- Stats -->
-          <div class="hero__stats">
-            <div class="hero__stat">
-              <strong data-i18n="hero.stats.athletesValue">+200</strong
-              ><span data-i18n="hero.stats.athletesLabel"
-                >Atletas entrenados</span
-              >
-            </div>
-            <div class="hero__stat-sep"></div>
-            <div class="hero__stat">
-              <strong data-i18n="hero.stats.finishesValue">+30</strong
-              ><span data-i18n="hero.stats.finishesLabel"
-                >Finishes larga distancia</span
-              >
-            </div>
-            <div class="hero__stat-sep"></div>
-            <div class="hero__stat">
-              <strong data-i18n="hero.stats.experienceValue">+32 años</strong
-              ><span data-i18n="hero.stats.experienceLabel"
-                >de experiencia</span
-              >
-            </div>
-          </div>
-        </div>
-
-        <a href="#sobre" class="hero__scroll" aria-label="Ver más">
-          <i class="bi bi-chevron-double-down"></i>
-        </a>
+        <a href="#servicios" class="btn btn--primary hero__cta"
+          ><i class="bi bi-arrow-right-circle"></i>
+          <span data-i18n="hero.viewPlans">Ver planes</span></a
+        >
       </section>
     </header>
 
@@ -624,10 +532,6 @@
                 <div class="sobre__disc">
                   <i class="bi bi-person-walking"></i>
                   <span data-i18n="about.disciplines.running">Running</span>
-                </div>
-                <div class="sobre__disc">
-                  <i class="bi bi-bicycle"></i>
-                  <span data-i18n="about.disciplines.cycling">Ciclismo</span>
                 </div>
                 <div class="sobre__disc">
                   <i class="bi bi-diagram-3"></i>
