@@ -485,7 +485,7 @@ a:hover .footer__logo-svg {
   text-wrap: balance;
   color: var(--color-white);
 }
-.hero__servicio em { font-style: normal; color: var(--color-pink-lt); }
+.hero__servicio em { font-style: normal; color: var(--color-pink); }
 
 /* Se apoya en el gorro: crece hacia arriba desde --yc */
 .hero__frase {
