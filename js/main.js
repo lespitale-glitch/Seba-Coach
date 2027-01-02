@@ -605,11 +605,14 @@ document.addEventListener('DOMContentLoaded', () => {
       </button>
     `;
     document.body.appendChild(aviso);
+    document.documentElement.classList.add('con-aviso'); // la portada le hace lugar a la franja
     console.log('[i18n] Navegador en', navLang, '→ muestro sugerencia de inglés');
 
     const cerrar = () => {
       try { localStorage.setItem('sz-lang-sugerido', '1'); } catch (e) {}
       aviso.remove();
+      document.documentElement.classList.remove('con-aviso');
+      window.dispatchEvent(new Event('resize')); // que el WhatsApp recalcule si tapa un botón
     };
 
     aviso.querySelector('.lang-suggest__yes').addEventListener('click', () => {
