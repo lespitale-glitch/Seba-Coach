@@ -217,8 +217,7 @@ export const elementosATraducir = {
     "footer.ctaQuestion": "READY FOR THE NEXT CHALLENGE?",
     "footer.ctaButton": "START TODAY",
     "footer.copyright": "Sebastián Zamperoni · SZ Tria Team · All rights reserved",
-    "footer.designedWithPrefix": "Designed with",
-    "footer.designedWithSuffix": "for athletes who never give up x",
+    "footer.siteBy": "Website by",
 
     // === TRADUCCIONES DE LA GALERÍA (INGLÉS) ===
     "galeria.caption.principal": "World Championship · 70.3",
