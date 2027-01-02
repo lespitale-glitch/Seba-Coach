@@ -556,13 +556,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ================================================
        HERO: profundidad al hacer scroll (la foto sube más lento que el texto)
-       Solo con mouse: en celu/tablet el scroll táctil lo hace ver a saltos.
+       Lo hace el CSS (home.css). Este código es solo el reemplazo para navegadores
+       de compu que todavía no soportan "animation-timeline".
     ================================================ */
   // La foto y el recorte de la cabeza se mueven SIEMPRE juntos (si no, se ve doble)
   const planosHero = document.querySelectorAll('.hero__foto, .hero__recorte');
   const conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (planosHero.length === 2 && conMouse && !menosMovimiento) {
+  if (menosMovimiento) {
+    console.log('[hero] Efecto de scroll apagado: el usuario pidió "reducir movimiento"');
+  } else if (window.CSS && CSS.supports('animation-timeline: scroll()')) {
+    console.log('[hero] ✔ Efecto de scroll activo (CSS)');
+  } else if (planosHero.length === 2 && conMouse) {
     let pendiente = false;
     const moverFoto = () => {
       pendiente = false;
@@ -574,9 +579,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!pendiente) { pendiente = true; requestAnimationFrame(moverFoto); }
     }, { passive: true });
     moverFoto();
-    console.log('[hero] ✔ Efecto de scroll activo');
+    console.log('[hero] ✔ Efecto de scroll activo (JS)');
   } else {
-    console.log('[hero] Efecto de scroll apagado (táctil o "reducir movimiento")');
+    console.log('[hero] Efecto de scroll apagado: este celular no lo soporta');
   }
 
   /* ================================================

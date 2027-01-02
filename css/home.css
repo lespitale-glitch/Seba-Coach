@@ -454,6 +454,24 @@ a:hover .footer__logo-svg {
   height: calc(var(--s) * 160);
 }
 
+/* Profundidad al hacer scroll (celular, tablet y compu): la foto sube más lento que el texto.
+   Lo anima el navegador, sin JavaScript: por eso con el dedo no va a los saltos.
+   Foto y recorte comparten la misma animación (si se separan, se ve doble).
+   Se apaga solo con "Reducir movimiento" y en celulares viejos que no lo soportan. */
+@keyframes hero-profundidad {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 35vh, 0); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__foto, .hero__recorte {
+      animation: hero-profundidad linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+    }
+  }
+}
+
 .hero__velo { position: absolute; inset: 0; pointer-events: none; }
 .hero__velo--arriba {
   z-index: 1;
