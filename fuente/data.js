@@ -24,7 +24,7 @@ export const elementosATraducir = {
     "hero.service": "<em>Triathlon, running and swimming</em> coach",
     "hero.titleLineOne": "Custom training plans",
     "hero.titleLineTwo": "wherever <br />you train.",
-    "hero.subtitle": "Online coaching for triathlon and running, and in&#8209;person swimming lessons at the pool.",
+    "hero.subtitle": "Online coaching for triathlon and running, and in&#8209;person swimming lessons.",
     "hero.alt": "Swimmer training freestyle in the pool wearing a wetsuit",
     "hero.viewPlans": "VIEW PLANS",
 
