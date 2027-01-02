@@ -438,6 +438,9 @@
   transition: all var(--t);
 }
 
+/* YouTube es un botón (todavía no hay canal): que se alinee como los enlaces */
+.footer__redes button, button.social-btn { line-height: inherit; }
+
 .footer__redes a:hover, .footer__redes button:hover {
   border-color: var(--color-orange);
   color: var(--color-blue-lt);
