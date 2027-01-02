@@ -456,3 +456,22 @@ a:hover .footer__logo-svg {
   .hero .hero__pie { max-width: none; }
   .hero .hero__subtitulo { max-width: 400px; }
 }
+
+/* Ventana ancha pero alta (ej. 920 x 967, tablet grande parada): sobraba lugar abajo.
+   --baja: cuánto bajan juntos el título y el nadador (0 en pantallas apaisadas) */
+@media (min-width: 900px) and (min-height: 501px) {
+  .hero {
+    --baja: clamp(0px, calc((100svh - 82vw) * 0.45), 170px);
+    --yc: calc(90px + var(--u) * 297 + var(--baja));
+  }
+  .hero__servicio { top: calc(96px + var(--baja) * 0.93); }
+}
+/* En esas ventanas el párrafo va más grande, casi del ancho del título */
+@media (min-width: 900px) and (max-aspect-ratio: 11/10) {
+  .hero .hero__subtitulo {
+    font-size: clamp(26px, 3.3vw, 34px);
+    max-width: 17.5em;
+    line-height: 1.3;
+    margin-bottom: 26px;
+  }
+}
