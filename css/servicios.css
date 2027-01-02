@@ -14,16 +14,6 @@
   width: 100%;
 }
 
-/* Línea de acento superior */
-.servicios::before {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--color-orange);
-  margin: 0 auto var(--sp-lg);
-}
-
 /* ---- Grid de cards ---- */
 .cards-grid {
   display: grid;
