@@ -240,7 +240,7 @@
 /* En celulares se apilan de a 1 sola tarjeta vertical para legibilidad */
 @media (max-width: 640px) {
   .cards-grid { 
-    grid-template-columns: 1fr !important; 
+    grid-template-columns: minmax(0, 1fr) !important; 
     grid-auto-rows: auto; 
   }
   .svc-card { 
