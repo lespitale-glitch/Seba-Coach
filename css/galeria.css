@@ -60,7 +60,7 @@
   transition: transform 0.3s ease;
 }
 
-.galeria__item figcaption i { color: var(--color-orange); }
+.galeria__item figcaption i { color: var(--color-blue-lt); }
 
 .galeria__item:hover figcaption { transform: translateY(0); }
 

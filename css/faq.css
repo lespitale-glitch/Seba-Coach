@@ -50,7 +50,7 @@
   font-size: 6.5rem;
   font-weight: 900;
   line-height: 1;
-  color: var(--color-blue);
+  color: var(--color-blue-lt);
   opacity: 0.05;
   pointer-events: none;
   user-select: none;

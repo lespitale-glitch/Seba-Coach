@@ -14,7 +14,7 @@
 
   /* Acento primario: azul royal (del traje) */
   --color-blue:       #1E5BC6;
-  --color-blue-lt:    #3a78e8;
+  --color-blue-lt:    #4a86f0;
   --color-blue-dim:   rgba(30,91,198,0.18);
 
   /* Acento secundario: rosa magenta (logo SZ) */
@@ -24,12 +24,12 @@
 
   /* Alias para compatibilidad con clases existentes */
   --color-orange:     #1E5BC6;
-  --color-orange-lt:  #3a78e8;
+  --color-orange-lt:  #4a86f0;
   --color-orange-dim: rgba(30,91,198,0.18);
 
   --color-white:      #ffffff;
   --color-text:       #c8d4e8;
-  --color-muted:      #5a6880;
+  --color-muted:      #8391ab;
 
   /* Tipografía */
   --font-display: 'Montserrat', sans-serif;
@@ -164,7 +164,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-orange);
+  color: var(--color-blue-lt);
   margin-bottom: 0.75rem;
 }
 
@@ -181,7 +181,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .section-title em {
   font-style: italic;
-  color: var(--color-orange);
+  color: var(--color-blue-lt);
   font-weight: 700;
 }
 
@@ -234,7 +234,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .lang-suggest__yes {
   background: var(--color-pink);
-  color: #fff;
+  color: var(--color-bg);
   border: 0;
   border-radius: 6px;
   padding: 0.35rem 0.8rem;
