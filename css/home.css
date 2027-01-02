@@ -550,8 +550,8 @@ a:hover .footer__logo-svg {
   .hero__frase { top: calc(var(--yc) + var(--u) * 42); }
   .hero__frase-1 { font-size: calc(var(--u) * 54); margin-bottom: calc(var(--u) * 12); }
   .hero__frase-2 { font-size: calc(var(--u) * 100); }
-  .hero__pie { top: auto; right: auto; bottom: calc(var(--u) * 70); max-width: max(300px, calc(var(--u) * 400)); }
-  .hero__subtitulo { font-size: max(15px, calc(var(--u) * 23)); margin-bottom: calc(var(--u) * 22); }
+  .hero__pie { top: auto; right: auto; bottom: calc(var(--u) * 70); max-width: max(390px, calc(var(--u) * 440)); }
+  .hero__subtitulo { font-size: max(20px, calc(var(--u) * 25)); margin-bottom: calc(var(--u) * 22); }
   .hero__cta { width: auto; min-width: 190px; }
   .hero__velo--abajo {
     background: linear-gradient(180deg, transparent 66%, rgba(6,12,28,0.6) 86%, var(--color-bg) 100%);
@@ -561,4 +561,6 @@ a:hover .footer__logo-svg {
 /* Celular acostado: poca altura, la línea de servicio sube un poco */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero__servicio { top: 80px; font-size: 13px; }
+  .hero__pie { max-width: 300px; }
+  .hero__subtitulo { font-size: 15px; }
 }

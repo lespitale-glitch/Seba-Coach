@@ -555,6 +555,31 @@ document.addEventListener('DOMContentLoaded', () => {
   if (anioActual) anioActual.textContent = new Date().getFullYear();
 
   /* ================================================
+       HERO: profundidad al hacer scroll (la foto sube más lento que el texto)
+       Solo con mouse: en celu/tablet el scroll táctil lo hace ver a saltos.
+    ================================================ */
+  // La foto y el recorte de la cabeza se mueven SIEMPRE juntos (si no, se ve doble)
+  const planosHero = document.querySelectorAll('.hero__foto, .hero__recorte');
+  const conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (planosHero.length === 2 && conMouse && !menosMovimiento) {
+    let pendiente = false;
+    const moverFoto = () => {
+      pendiente = false;
+      const y = Math.max(0, window.scrollY);
+      if (y > window.innerHeight * 1.2) return;             // el hero ya no se ve
+      planosHero.forEach((el) => { el.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0)`; });
+    };
+    window.addEventListener('scroll', () => {
+      if (!pendiente) { pendiente = true; requestAnimationFrame(moverFoto); }
+    }, { passive: true });
+    moverFoto();
+    console.log('[hero] ✔ Efecto de scroll activo');
+  } else {
+    console.log('[hero] Efecto de scroll apagado (táctil o "reducir movimiento")');
+  }
+
+  /* ================================================
        ANALYTICS: clics a WhatsApp (por plan o general)
     ================================================ */
   // Clics a "Dejá tu reseña" (Google)
