@@ -1524,8 +1524,9 @@
                 ></textarea>
               </div>
 
-              <!-- Verificación anti-bots (Cloudflare Turnstile) -->
-              <div class="form__captcha cf-turnstile" data-sitekey="{{sitio.turnstile_sitekey}}" data-theme="dark" data-size="flexible"></div>
+              <!-- Verificación anti-bots (Cloudflare Turnstile). Trabaja igual, pero escondida:
+                   el cuadro aparece solo si Cloudflare necesita que la persona haga clic -->
+              <div class="form__captcha cf-turnstile" data-sitekey="{{sitio.turnstile_sitekey}}" data-theme="dark" data-size="flexible" data-appearance="interaction-only"></div>
 
               <p class="form__legal" data-i18n="contact.form.legal">Al enviar aceptás la <a href="/privacidad.html">política de privacidad</a>. Tus datos solo se usan para responderte.</p>
 
