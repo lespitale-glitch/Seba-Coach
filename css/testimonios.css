@@ -312,6 +312,8 @@
 }
 
 /* ---- Reseñas en Google (debajo del slider) ---- */
+.testi-google { margin: 1.75rem 0 0; text-align: center; }
+
 .testi-resena {
   max-width: 760px;
   margin: 2.75rem auto 0;

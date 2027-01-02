@@ -568,6 +568,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-resena]').forEach(a => {
     a.addEventListener('click', () => medir('clic_resena', { ubicacion: a.closest('footer') ? 'footer' : 'testimonios' }));
   });
+  // Clics a "Ver reseñas en Google"
+  document.querySelectorAll('a[data-ver-resenas]').forEach(a => {
+    a.addEventListener('click', () => medir('ver_resenas_google'));
+  });
 
   document.querySelectorAll('a[href*="wa.me/"]:not(.les-firma)').forEach(a => {
     a.addEventListener('click', () => {

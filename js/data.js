@@ -239,6 +239,7 @@ export const elementosATraducir = {
     "galeria.alt.equipamiento": "Swimming equipment",
 
     // Reseñas en Google
+    "reviews.see": "See Google reviews",
     "reviews.title": "Already training with me?",
     "reviews.desc": "Leave your review on Google: it helps other athletes find me.",
     "reviews.button": "Leave a review",
