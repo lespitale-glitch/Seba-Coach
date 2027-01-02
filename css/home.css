@@ -426,14 +426,14 @@ a:hover .footer__logo-svg {
   --u: calc(100vw / 390);
   --s: calc(var(--u) * 0.95);
   --x: calc(var(--u) * -250);
-  --yc: calc(var(--u) * 300);
+  --yc: calc(var(--u) * 258);
   --mx: calc(var(--u) * 17.6);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   height: 100vh;
   height: 100svh;
-  min-height: calc(var(--u) * 650);
+  min-height: calc(var(--u) * 610);
   background: var(--color-bg);
 }
 /* Foto: filas 215 a 1100 de la base de 854 x 1280 */
@@ -493,7 +493,7 @@ a:hover .footer__logo-svg {
   z-index: 6;
   left: var(--mx);
   right: var(--mx);
-  top: calc(var(--u) * 102);
+  top: calc(var(--u) * 100);
   font-family: var(--font-display);
   font-size: calc(var(--u) * 16.5);
   font-weight: 700;
@@ -532,7 +532,7 @@ a:hover .footer__logo-svg {
   z-index: 6;
   left: var(--mx);
   right: var(--mx);
-  top: calc(var(--u) * 498);
+  top: calc(var(--u) * 456);
 }
 .hero__subtitulo {
   font-family: var(--font-body);
