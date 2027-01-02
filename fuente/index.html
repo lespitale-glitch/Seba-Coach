@@ -271,22 +271,14 @@
     <!-- =============================================
          FONTS Y RECURSOS EXTERNOS
     ============================================= -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,700;1,900&family=Barlow+Condensed:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
+    <!-- Letras e íconos propios (css/fuentes.css). Se adelantan las dos del título -->
+    <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-italica.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fuentes.css" />
 
     <!-- =============================================
          CSS DEL PROYECTO
     ============================================= -->
-    <!-- Fuente oficial de la firma LES.ar: solo los caracteres que usa (muy liviano) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&text=%3ELESar.&display=swap" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/sobre.css" />
@@ -306,7 +298,7 @@
         <div class="navbar__inner">
           <!-- Logo SZ (Apuntando a #hero para consistencia) -->
           <a href="#hero" class="navbar__logo">
-            <img class="navbar__logo-svg" src="/img/sz-mark.webp" width="46" height="46" alt="" aria-hidden="true" />
+            <img class="navbar__logo-svg" src="/img/sz-mark-160.webp" width="46" height="46" alt="" aria-hidden="true" />
             <span class="navbar__logo-text">
               <span data-i18n="navbar.brandFirstName">SEBASTIÁN</span>
               <strong data-i18n="navbar.brandLastName">ZAMPERONI</strong>
@@ -381,15 +373,20 @@
     ========================================= -->
       <section class="hero" id="hero">
         <!-- Tres planos quietos: foto → título → recorte de la cabeza y el hombro (tapa las letras) -->
-        <img
-          class="hero__foto"
-          src="/img/hero-nadador-1366.webp"
-          srcset="/img/hero-nadador-1366.webp 1366w, /img/hero-nadador-2562.webp 2562w"
-          sizes="(min-width: 900px) 108vw, 208vw"
-          width="2562" height="2655"
-          alt="Nadador entrenando crol en la pileta con traje de neoprene" data-i18n-alt="hero.alt"
-          fetchpriority="high"
-        />
+        <!-- Celular parado: la misma foto recortada a lo que se ve (pesa menos de la mitad) -->
+        <picture>
+          <source media="(max-width: 600px) and (orientation: portrait)" sizes="100vw"
+            srcset="/img/hero-nadador-celular-760.webp 760w, /img/hero-nadador-celular-1232.webp 1232w" />
+          <img
+            class="hero__foto"
+            src="/img/hero-nadador-1366.webp"
+            srcset="/img/hero-nadador-1366.webp 1366w, /img/hero-nadador-2562.webp 2562w"
+            sizes="(min-width: 900px) 108vw, 208vw"
+            width="2562" height="2655"
+            alt="Nadador entrenando crol en la pileta con traje de neoprene" data-i18n-alt="hero.alt"
+            fetchpriority="high"
+          />
+        </picture>
         <div class="hero__velo hero__velo--arriba"></div>
 
         <h1 class="hero__title">
@@ -400,7 +397,8 @@
           </span>
         </h1>
 
-        <img class="hero__recorte" src="/img/hero-recorte.webp" width="1200" height="480" alt="" aria-hidden="true" />
+        <img class="hero__recorte" src="/img/hero-recorte.webp" srcset="/img/hero-recorte-760.webp 760w, /img/hero-recorte.webp 1200w"
+          sizes="(min-width: 900px) 60vw, (min-width: 601px) 71vw, 98vw" fetchpriority="high" width="1200" height="480" alt="" aria-hidden="true" />
         <div class="hero__velo hero__velo--abajo"></div>
 
         <div class="hero__pie">
@@ -430,6 +428,8 @@
               <div class="sobre__img-wrap">
                 <img
                   src="img/Seba1.webp"
+                  srcset="img/Seba1-760.webp 760w, img/Seba1.webp 1280w"
+                  sizes="(min-width: 1024px) 560px, 94vw"
                   alt="Sebastián Zamperoni — Entrenador de triatlón"
                   class="sobre__img"
                   loading="lazy"
@@ -438,7 +438,7 @@
                 />
                 <!-- Overlay con nombre -->
                 <div class="sobre__img-tag">
-                  <img class="sobre__tag-svg" src="/img/sz-mark.webp" width="34" height="34" alt="" aria-hidden="true" />
+                  <img class="sobre__tag-svg" src="/img/sz-mark-160.webp" width="34" height="34" alt="" aria-hidden="true" />
                   <div>
                     <strong data-i18n="about.imageTag.name"
                       >Sebastián Zamperoni</strong
@@ -1039,7 +1039,7 @@
                     <strong>Juan Fernando</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.juan.disciplina">Triatlón</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.juan.cita">Llegué a Sebastián con más miedos e impedimentos psicológicos que no me dejaban pasar de nivel. Gracias a su paciencia, enseñanza y su forma de ser, hizo que yo desbloqueara mi cabeza y ya haya hecho 4 triatlones en 4 meses, y ahora apuntando a mucho más.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.juan.logro">Cuatro triatlones en cuatro meses</span></div>
@@ -1051,7 +1051,7 @@
                     <strong>Ximena</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.ximena.disciplina">Triatlón 70.3 · Maratón</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.ximena.cita">Vengo del hockey y empecé triatlón en diciembre de 2023. En pocos meses, Sebas logró ver en mí un potencial que yo todavía no podía imaginar. En abril de 2025 ya estaba cruzando la meta de mi primer Ironman 70.3 en San Juan. Más allá de su planificación profesional impecable, valoro muchísimo su capacidad para acompañar, motivar y sacar lo mejor de cada atleta.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.ximena.logro">Ironman 70.3 en San Juan</span></div>
@@ -1063,7 +1063,7 @@
                     <strong>Alan</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.alan.disciplina">Triatlón</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.alan.cita">Nos conocemos desde hace 20 años... Yo dejé de entrenar estos últimos 8 años y, cuando quise volver, no dudé en hablarle. porqué sabía que iba a respetar un proceso acorde y que, además de ser un gran entrenador, es una excelente persona.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.alan.logro">Volvió al triatlón después de más de 10 años</span></div>
@@ -1075,7 +1075,7 @@
                     <strong>Nacho</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.nacho.disciplina">Triatlón · 70.3</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.nacho.cita">Sebastián está siempre pendiente del resultado de los entrenamientos; la consulta y el feedback son permanentes. El resultado es un programa que se adapta a tus necesidades y la seguridad de sentirte acompañado en el proceso.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.nacho.logro">Clasificación al Mundial de Niza 2026 - 2.º puesto en su categoría en el IRONMAN 70.3 Cap Cana</span></div>
@@ -1087,7 +1087,7 @@
                     <strong>Felipe</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.felipe.disciplina">Triatlón · 70.3</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.felipe.cita">Gran entrenador y gran persona. De manera súper responsable me llevó de la nada a completar dos 70.3 y tres olímpicos con pocos meses de entrenamiento. Los planes están buenos y, si hay alguna duda, Seba está siempre a mano respondiendo con toda su experiencia en deportes de resistencia.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.felipe.logro">Dos 70.3 y tres olímpicos con pocos meses de entrenamiento</span></div>
@@ -1099,7 +1099,7 @@
                     <strong>Cristian</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.cristian.disciplina">Natación · Aguas abiertas</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.cristian.cita">Mi nombre es Cristian Fernández, soy nadador de aguas abiertas y triatleta. [...] Entreno con Seba desde mediados de 2024 y, desde el principio, hubo muy buena comunicación y conexión. El trabajo que ha hecho Seba ha sido excelente; fui mejorando muchísimo con el correr del tiempo [...]. Siento que evolucioné muchísimo en todas las disciplinas, logrando bajar mis tiempos personales y obteniendo excelentes resultados. Hoy estoy preparando un gran reto: una travesía de 10 km de aguas abiertas [...] y también el gran objetivo del año: bajar las 5 horas en el Ironman 70.3 de Cozumel. ¡Muchas gracias, Seba! ¡Vamos por más!</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.cristian.logro">Triatlón Olímpico - 3.º puesto Gral.</span></div>
@@ -1111,7 +1111,7 @@
                     <strong>Lucas</strong>
                     <span><i class="bi bi-trophy"></i> <span data-i18n="testi.lucas.disciplina">Triatlón · 70.3</span></span>
                   </div>
-                  <div class="testi-card__stars" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <div class="testi-card__stars" role="img" aria-label="5 estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                 </div>
                 <blockquote class="testi-card__quote">"<span data-i18n="testi.lucas.cita">Entreno con Seba desde hace varios años y siempre logré alcanzar mis objetivos en carreras de calle y triatlones, mejorando año a año los tiempos y sin lesiones. Más allá de su gran predisposición y la calidad de los planes, lo que realmente lo distingue es su interés genuino por la persona detrás del atleta, entendiendo los tiempos y motivaciones de cada alumno para sacar su mejor versión.</span>"</blockquote>
                 <div class="testi-card__logro"><i class="bi bi-patch-check-fill"></i> <span data-i18n="testi.lucas.logro">Finisher IRONMAN 70.3</span></div>
@@ -1305,15 +1305,15 @@
                 <i class="bi bi-whatsapp"></i>
               </a>
               <!-- YouTube deshabilitado temporalmente de forma elegante -->
-              <a
-                href="javascript:void(0);"
+              <button
+                type="button"
                 onclick="alert('¡Canal de YouTube próximamente!')"
                 aria-label="YouTube"
                 class="social-btn"
                 style="opacity: 0.5; cursor: not-allowed"
               >
                 <i class="bi bi-youtube"></i>
-              </a>
+              </button>
               <!-- Icono de actividad apuntando al perfil de Strava (Reemplazá con su link real si lo tenés) -->
               <a
                 href="https://www.strava.com"
@@ -1565,7 +1565,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="#inicio" class="navbar__logo">
-            <img class="footer__logo-svg" src="/img/sz-mark.webp" width="46" height="46" alt="" aria-hidden="true" />
+            <img class="footer__logo-svg" src="/img/sz-mark-160.webp" width="46" height="46" alt="" aria-hidden="true" />
             <span class="navbar__logo-text">
               <span data-i18n="footer.brandFirstName">SEBASTIÁN</span>
               <strong data-i18n="footer.brandLastName">ZAMPERONI</strong>
@@ -1628,14 +1628,14 @@
               <i class="bi bi-whatsapp"></i>
             </a>
             <!-- YouTube deshabilitado temporalmente -->
-            <a
-              href="javascript:void(0);"
+            <button
+              type="button"
               onclick="alert('¡Canal de YouTube próximamente!')"
               aria-label="YouTube"
               style="opacity: 0.5; cursor: not-allowed"
             >
               <i class="bi bi-youtube"></i>
-            </a>
+            </button>
             <!-- Strava -->
             <a
               href="https://www.strava.com"
@@ -1751,7 +1751,7 @@
             href="https://lesardigital.com.ar/"
             target="_blank"
             rel="noopener"
-            aria-label="LES.ar: ir a la web de quien hizo este sitio"
+            title="Ir a la web de quien hizo este sitio"
             ><span class="les-firma__prompt" aria-hidden="true">&gt;</span
             ><span class="les-firma__marca">LES<span class="les-firma__punto" aria-hidden="true"></span><span class="sr-solo">.</span>ar</span
             ><span class="les-firma__cursor" aria-hidden="true"></span

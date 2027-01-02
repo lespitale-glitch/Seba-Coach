@@ -1,0 +1,83 @@
+/* ===================================================
+   fuentes.css — letras e íconos servidos desde la web (sin Google Fonts ni CDN: carga más rápido)
+   Un solo archivo de Montserrat trae todos los pesos; se declara solo lo que usa el diseño.
+   ÍCONOS: iconos.woff2 trae SOLO los de la lista de abajo (Bootstrap Icons 1.11.3).
+   Para usar uno nuevo hay que sumarlo al archivo y a la lista.
+=================================================== */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/montserrat.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/montserrat.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/montserrat.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 900; font-display: swap; src: url('../fonts/montserrat.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 700; font-display: swap; src: url('../fonts/montserrat-italica.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 900; font-display: swap; src: url('../fonts/montserrat-italica.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/barlow-condensed-400.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/barlow-condensed-600.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/barlow-condensed-700.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/jetbrains-firma.woff2') format('woff2'); }
+@font-face { font-family: 'bootstrap-icons'; font-style: normal; font-weight: normal; font-display: block; src: url('../fonts/iconos.woff2') format('woff2'); }
+
+.bi::before, [class^="bi-"]::before, [class*=" bi-"]::before {
+  display: inline-block;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.bi-activity::before { content: "\f66b"; }
+.bi-arrow-counterclockwise::before { content: "\f117"; }
+.bi-arrow-left::before { content: "\f12f"; }
+.bi-arrow-right::before { content: "\f138"; }
+.bi-arrow-right-circle::before { content: "\f134"; }
+.bi-award-fill::before { content: "\f153"; }
+.bi-bar-chart-line::before { content: "\f17c"; }
+.bi-bullseye::before { content: "\f1de"; }
+.bi-calendar-check::before { content: "\f1e2"; }
+.bi-calendar2-check::before { content: "\f1f8"; }
+.bi-camera-fill::before { content: "\f219"; }
+.bi-chat-left-dots::before { content: "\f24d"; }
+.bi-chat-left-text::before { content: "\f252"; }
+.bi-chat-quote::before { content: "\f255"; }
+.bi-check-circle-fill::before { content: "\f26a"; }
+.bi-check2-circle::before { content: "\f270"; }
+.bi-clock::before { content: "\f293"; }
+.bi-collection::before { content: "\f2cc"; }
+.bi-diagram-3::before { content: "\f2ee"; }
+.bi-envelope::before { content: "\f32f"; }
+.bi-envelope-fill::before { content: "\f32c"; }
+.bi-exclamation-triangle-fill::before { content: "\f33a"; }
+.bi-geo-alt-fill::before { content: "\f3e7"; }
+.bi-gift::before { content: "\f3ec"; }
+.bi-globe::before { content: "\f3ee"; }
+.bi-google::before { content: "\f3f0"; }
+.bi-heart-pulse::before { content: "\f76f"; }
+.bi-hourglass-split::before { content: "\f41f"; }
+.bi-instagram::before { content: "\f437"; }
+.bi-laptop::before { content: "\f456"; }
+.bi-lightning-charge::before { content: "\f46d"; }
+.bi-lightning-charge-fill::before { content: "\f46c"; }
+.bi-list::before { content: "\f479"; }
+.bi-patch-check-fill::before { content: "\f4b5"; }
+.bi-people-fill::before { content: "\f4cf"; }
+.bi-person::before { content: "\f4e1"; }
+.bi-person-circle::before { content: "\f4d7"; }
+.bi-person-walking::before { content: "\f8fa"; }
+.bi-phone::before { content: "\f4e7"; }
+.bi-plus-lg::before { content: "\f64d"; }
+.bi-question-circle::before { content: "\f505"; }
+.bi-send-check::before { content: "\f6b3"; }
+.bi-send-fill::before { content: "\f6b9"; }
+.bi-shield-exclamation::before { content: "\f530"; }
+.bi-sliders::before { content: "\f56b"; }
+.bi-star-fill::before { content: "\f586"; }
+.bi-trophy::before { content: "\f5e7"; }
+.bi-trophy-fill::before { content: "\f5e6"; }
+.bi-watch::before { content: "\f616"; }
+.bi-water::before { content: "\f617"; }
+.bi-whatsapp::before { content: "\f618"; }
+.bi-x-lg::before { content: "\f659"; }
+.bi-youtube::before { content: "\f62b"; }

@@ -265,23 +265,25 @@
 .testi-dots {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0;
 }
 
+/* El punto mide 8 px, pero el botón 24 px: así se puede tocar con el dedo */
 .testi-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
+  box-sizing: border-box;
+  width: 24px; height: 24px;
+  padding: 8px;
+  border-radius: 12px;
   border: none;
   background: var(--color-border);
+  background-clip: content-box;
   cursor: pointer;
-  transition: all var(--t);
-  padding: 0;
+  transition: width var(--t), background-color var(--t);
 }
 
 .testi-dot.active {
-  background: var(--color-blue);
-  width: 24px;
-  border-radius: 4px;
+  background-color: var(--color-blue);
+  width: 40px;
 }
 
 /* Contador numérico */
@@ -308,7 +310,7 @@
 
 @media (max-width: 768px) {
   .testi-card { padding: 1.4rem 1.25rem; }
-  .testi-controls { gap: 1rem; }
+  .testi-controls { gap: 0.4rem; }
 }
 
 /* ---- Reseñas en Google (debajo del slider) ---- */
@@ -375,4 +377,7 @@
 @media (max-width: 767px) {
   .testi-resena { padding: 1.4rem 1.25rem; text-align: center; justify-content: center; }
   .testi-resena__qr { display: none; }
+}
+@media (max-width: 360px) {
+  .testi-dots { display: none; }   /* no entran: queda el contador "1 / 7" */
 }

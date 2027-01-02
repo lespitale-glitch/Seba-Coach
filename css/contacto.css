@@ -428,7 +428,7 @@
   margin-top: 0.5rem;
 }
 
-.footer__redes a {
+.footer__redes a, .footer__redes button {
   width: 36px; height: 36px;
   border-radius: var(--r-sm);
   border: 1px solid var(--color-border);
@@ -438,7 +438,7 @@
   transition: all var(--t);
 }
 
-.footer__redes a:hover {
+.footer__redes a:hover, .footer__redes button:hover {
   border-color: var(--color-orange);
   color: var(--color-orange);
   background: var(--color-orange-dim);

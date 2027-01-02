@@ -295,6 +295,10 @@ a:hover .footer__logo-svg {
   width: calc(var(--s) * 854);
   height: calc(var(--s) * 885);
 }
+/* Celular parado: el archivo ya viene recortado a las columnas que se ven */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hero__foto { left: 0; width: 100vw; }
+}
 /* Recorte: columnas 265 a 665, filas 560 a 720 de la misma base (calza justo sobre la foto) */
 .hero__recorte {
   z-index: 4;
