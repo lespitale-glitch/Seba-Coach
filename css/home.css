@@ -399,7 +399,7 @@ a:hover .footer__logo-svg {
 }   /* oculto hasta que arranca el contador */
 
 /* "TRIA TEAM" chico debajo del nombre, alineado a la izquierda */
-.navbar .navbar__logo-text { line-height: 1.25; word-spacing: -0.2em; white-space: nowrap; }
+.navbar__logo .navbar__logo-text { line-height: 1.25; word-spacing: -0.2em; white-space: nowrap; }
 .navbar__logo-equipo {
   display: block;
   margin-top: 0.15rem;
@@ -411,7 +411,7 @@ a:hover .footer__logo-svg {
 }
 /* Celulares angostos: el nombre se achica para no tocar el menú */
 @media (max-width: 400px) {
-  .navbar .navbar__logo-text { font-size: 3.8vw; }
+  .navbar__logo .navbar__logo-text { font-size: 3.8vw; }
   .navbar__logo-equipo { font-size: 2.3vw; }
 }
 
