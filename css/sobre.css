@@ -245,3 +245,6 @@
 .sobre__title-line {
   display: block; /* Obliga a cada elemento a ocupar todo su renglón y bajarse */
 }
+
+/* "Ver mis planes" ocupa todo el ancho: el texto va centrado, igual que en la portada */
+.sobre .btn { justify-content: center; }
