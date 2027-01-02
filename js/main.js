@@ -6,36 +6,6 @@
 // 1. Importaciones obligatorias desde el módulo seguro de datos
 import { elementosATraducir } from './data.js';
 
-/* ================================================
-   INTRO SPLASH — se ejecuta antes de DOMContentLoaded
-================================================ */
-(function () {
-  // La intro se muestra una sola vez por visita (pestaña). Si ya se vio, se saltea.
-  let yaVista = false;
-  try { yaVista = sessionStorage.getItem('sz-intro-vista') === '1'; } catch (e) {}
-  if (yaVista) {
-    console.log('[intro] Ya vista en esta visita, se saltea');
-    document.addEventListener('DOMContentLoaded', () => document.body.classList.add('intro-done'));
-    return;
-  }
-  try { sessionStorage.setItem('sz-intro-vista', '1'); } catch (e) {}
-  const splash = document.createElement('div');
-  splash.id = 'sz-intro';
-  splash.innerHTML = `
-    <div class="sz-intro__logo">
-      <img class="sz-intro__svg" src="/img/sz-mark.webp" width="200" height="200" alt="SZ Tria Team" decoding="sync" />
-      <div class="sz-intro__iconos" aria-hidden="true">
-        <img class="sz-intro__icono sz-intro__icono--natacion" src="/img/icono-natacion.webp" width="300" height="234" alt="" decoding="sync" />
-        <img class="sz-intro__icono sz-intro__icono--ciclismo" src="/img/icono-ciclismo.webp" width="300" height="276" alt="" decoding="sync" />
-        <img class="sz-intro__icono sz-intro__icono--running" src="/img/icono-running.webp" width="248" height="300" alt="" decoding="sync" />
-      </div>
-      <img class="sz-intro__texto" src="/img/sz-texto-3l.webp" width="520" height="227" alt="Sebas Zampe Tria Team" decoding="sync" />
-    </div>
-    <div class="sz-intro__wipe"></div>
-  `;
-  document.documentElement.appendChild(splash);
-})();
-
 // === ANALYTICS ===
 // Manda un evento a Google Analytics si está cargado (si un bloqueador lo frena, no pasa nada).
 function medir(evento, datos = {}) {
@@ -115,22 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (selectorObjetivo) selectorObjetivo.value = planSeleccionado;
       }
     });
-  }
-
-  /* ================================================
-     INTRO: secuencia de animación
-  ================================================ */
-  const intro = document.getElementById('sz-intro');
-
-  if (intro) {
-    // Secuencia: SZ → natación, ciclismo, running → "SEBAS ZAMPE TRIA TEAM" → brillo en todo → salida
-    const mostrar = (el, ms) => setTimeout(() => el && el.classList.add('is-visible'), ms);
-    mostrar(intro.querySelector('.sz-intro__svg'), 120);
-    intro.querySelectorAll('.sz-intro__icono').forEach((ico, i) => mostrar(ico, 480 + i * 170));
-    mostrar(intro.querySelector('.sz-intro__texto'), 1050);
-    setTimeout(() => { intro.classList.add('sz-intro--glow'); }, 1300);
-    setTimeout(() => { intro.classList.add('sz-intro--exit'); }, 2100);
-    setTimeout(() => { intro.remove(); document.body.classList.add('intro-done'); }, 2840);
   }
 
   /* ================================================
