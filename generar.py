@@ -71,6 +71,28 @@ def bloques_faq(c, v):
     return ''.join(vis), ',\n'.join(sch), ''.join(en)
 
 
+def css_adentro(t):
+    """Mete todos los css/*.css dentro de index.html: el celular dibuja la portada con un solo pedido.
+    Se siguen editando en css/ como siempre; hay que volver a generar."""
+    enlaces = re.findall(r' *<link rel="stylesheet" href="css/([a-z0-9-]+\.css)" />\n', t)
+    if not enlaces: sys.exit('✘ PARAR: fuente/index.html no tiene los <link> de css/')
+    todo = ''
+    for n in enlaces:
+        c = (RAIZ / 'css' / n).read_text(encoding='utf-8')
+        c = re.sub(r'/\*.*?\*/', '', c, flags=re.S).replace("url('../", "url('/")
+        todo += '\n'.join(l.strip() for l in c.splitlines() if l.strip()) + '\n'
+    if '</style' in todo or '{{' in todo: sys.exit('✘ PARAR: hay algo raro en css/')
+    primero = True
+    def cambiar(m):
+        nonlocal primero
+        if not primero: return ''
+        primero = False
+        return f'    <style>\n{todo}    </style>\n'
+    t = re.sub(r' *<link rel="stylesheet" href="css/[a-z0-9-]+\.css" />\n', cambiar, t)
+    print(f'[generar] ✔ CSS adentro de index.html ({len(enlaces)} archivos, {len(todo)//1024} KB)')
+    return t
+
+
 def main():
     c = json.loads((RAIZ / 'cliente.json').read_text(encoding='utf-8'))
     v = armar_valores(c)
@@ -86,6 +108,7 @@ def main():
             m = re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)
             try: json.loads(m.group(1))
             except Exception as e: sys.exit(f'✘ PARAR: el schema quedó mal armado: {e}')
+        if destino == 'index.html': t = css_adentro(t)
         (RAIZ / destino).write_text(t, encoding='utf-8')
         print(f'[generar] ✔ {destino}')
     print('✔ OK — revisá en local y después commit + push')

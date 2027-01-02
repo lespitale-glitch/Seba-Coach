@@ -35,3 +35,7 @@ Si una plantilla usa una marca que no existe en `cliente.json`, el generador fre
 ## Seguridad
 
 `.htaccess` bloquea el acceso público a `fuente/`, `cliente.json`, `generar.py` y este archivo. `cliente.json` no tiene claves secretas (la Secret Key de Turnstile y el token de Telegram viven solo en el Apps Script).
+
+## CSS
+Los archivos de `css/` se editan como siempre, pero `generar.py` los mete adentro de `index.html` (carga más rápido).
+**Después de tocar cualquier `css/`, correr `python3 generar.py`**: si no, el cambio no se ve.

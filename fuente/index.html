@@ -9,12 +9,19 @@
     <meta name="robots" content="index, follow" />
 
     <!-- Google Analytics 4 (ID {{sitio.ga4}}, cuenta de Leandro) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{sitio.ga4}}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', '{{sitio.ga4}}');
+      // Se descarga después de mostrar la página, así no frena la portada.
+      // Lo que pase antes queda anotado en dataLayer y se manda igual.
+      addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id={{sitio.ga4}}';
+        document.head.appendChild(s);
+      });
     </script>
 
     <!-- Título y descripción optimizados para SEO (Traducibles por JS) -->
@@ -271,9 +278,7 @@
     <!-- =============================================
          FONTS Y RECURSOS EXTERNOS
     ============================================= -->
-    <!-- Letras e íconos propios (css/fuentes.css). Se adelantan las dos del título -->
-    <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/montserrat-italica.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Letras e íconos propios (css/fuentes.css), sin Google Fonts -->
     <link rel="stylesheet" href="css/fuentes.css" />
 
     <!-- =============================================
@@ -1304,26 +1309,6 @@
               >
                 <i class="bi bi-whatsapp"></i>
               </a>
-              <!-- YouTube deshabilitado temporalmente de forma elegante -->
-              <button
-                type="button"
-                onclick="alert('¡Canal de YouTube próximamente!')"
-                aria-label="YouTube"
-                class="social-btn"
-                style="opacity: 0.5; cursor: not-allowed"
-              >
-                <i class="bi bi-youtube"></i>
-              </button>
-              <!-- Icono de actividad apuntando al perfil de Strava (Reemplazá con su link real si lo tenés) -->
-              <a
-                href="https://www.strava.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Strava"
-                class="social-btn"
-              >
-                <i class="bi bi-activity"></i>
-              </a>
             </div>
           </div>
 
@@ -1626,24 +1611,6 @@
               aria-label="WhatsApp"
             >
               <i class="bi bi-whatsapp"></i>
-            </a>
-            <!-- YouTube deshabilitado temporalmente -->
-            <button
-              type="button"
-              onclick="alert('¡Canal de YouTube próximamente!')"
-              aria-label="YouTube"
-              style="opacity: 0.5; cursor: not-allowed"
-            >
-              <i class="bi bi-youtube"></i>
-            </button>
-            <!-- Strava -->
-            <a
-              href="https://www.strava.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Strava"
-            >
-              <i class="bi bi-activity"></i>
             </a>
           </div>
         </div>
