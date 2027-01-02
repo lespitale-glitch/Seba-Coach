@@ -475,3 +475,15 @@ a:hover .footer__logo-svg {
     margin-bottom: 26px;
   }
 }
+
+/* Tablet parada (ej. 768 x 1024): mismo criterio, el lugar que sobra se reparte arriba y en el medio.
+   El tope de 94u evita que se vea el borde de arriba de la foto */
+@media (min-width: 601px) and (max-width: 899px) and (min-height: 501px) {
+  .hero {
+    --baja: clamp(0px, calc((100svh - 106vw) * 0.43), calc(var(--u) * 94));
+    --yc: calc(var(--u) * 258 + var(--baja));
+  }
+  .hero__servicio { top: calc(var(--u) * 118 + var(--baja)); }
+  .hero__pie { top: calc(var(--u) * 456 + max(0px, 100svh - 104vw - 60px)); }
+  .hero .hero__subtitulo { max-width: max(400px, 17.5em); }
+}
