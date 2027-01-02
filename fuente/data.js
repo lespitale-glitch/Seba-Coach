@@ -27,6 +27,7 @@ export const elementosATraducir = {
     "hero.subtitle": "Online coaching for triathlon and running, and in&#8209;person swimming lessons.",
     "hero.alt": "Swimmer training freestyle in the pool wearing a wetsuit",
     "hero.viewPlans": "VIEW PLANS",
+    "hero.meetCoach": "MEET THE COACH",
 
     // Sobre Mí
     "about.eyebrow": "ABOUT ME",

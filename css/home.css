@@ -433,7 +433,7 @@ a:hover .footer__logo-svg {
   overflow: hidden;
   height: 100vh;
   height: 100svh;
-  min-height: calc(var(--u) * 610);
+  min-height: calc(var(--u) * 640);
   background: var(--color-bg);
 }
 /* Foto: filas 215 a 1100 de la base de 854 x 1280 */
@@ -545,6 +545,24 @@ a:hover .footer__logo-svg {
 }
 .hero__cta { width: 100%; justify-content: center; }
 
+/* "Conocer al entrenador": transparente, debajo de "Ver planes".
+   1240px es el mismo corte en el que el menú pasa a tres rayitas */
+.hero__coach {
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+  white-space: nowrap;
+  background: rgba(6,12,28,0.25);
+}
+@media (max-width: 1240px) {
+  .hero__coach { display: inline-flex; }
+}
+/* Tablet y ventanas chicas: los dos botones uno al lado del otro */
+@media (min-width: 601px) {
+  .hero__coach { width: auto; margin: 0 0 0 12px; }
+}
+
 /* Tablet vertical */
 @media (min-width: 601px) and (max-width: 899px) {
   .hero { --u: calc(100vw / 540); }
@@ -581,4 +599,10 @@ a:hover .footer__logo-svg {
   .hero__servicio { top: 80px; font-size: 13px; }
   .hero__pie { max-width: 300px; }
   .hero__subtitulo { font-size: 15px; }
+}
+
+/* Con dos botones en fila, el bloque necesita más ancho (el texto mantiene el suyo) */
+@media (min-width: 601px) and (max-width: 1240px) {
+  .hero .hero__pie { max-width: none; }
+  .hero .hero__subtitulo { max-width: 400px; }
 }

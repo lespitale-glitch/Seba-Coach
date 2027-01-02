@@ -630,7 +630,9 @@
   }
 }
 /* Al llegar al pie, el botón sube por encima de la última franja (no tapa la firma) */
-.whatsapp-float { transition: bottom .3s ease, transform .3s ease; }
+.whatsapp-float { transition: bottom .3s ease, transform .3s ease, opacity .25s ease, visibility .25s; }
+/* En la portada del celular: se esconde solo mientras taparía "Conocer al entrenador" (main.js) */
+.whatsapp-float.whatsapp-float--oculto { opacity: 0; visibility: hidden; pointer-events: none; }
 .whatsapp-float.whatsapp-float--sobre-pie { bottom: calc(var(--alto-pie, 120px) + 0.5rem); }
 
 /* ===== Firma LES.ar (pie de página) — forma oficial del logo =====

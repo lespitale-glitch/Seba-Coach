@@ -550,6 +550,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }).observe(piePagina);
   }
 
+  // En la portada del celular, el WhatsApp se esconde solo mientras taparía un botón.
+  // Apenas se desliza y el botón sube, vuelve a aparecer.
+  const botonesHero = document.querySelectorAll('.hero__cta, .hero__coach');
+  if (botonWa && botonesHero.length) {
+    const revisarWa = () => {
+      if (window.scrollY > window.innerHeight) {            // la portada ya pasó
+        botonWa.classList.remove('whatsapp-float--oculto');
+        return;
+      }
+      const w = botonWa.getBoundingClientRect();
+      const tapa = [...botonesHero].some((b) => {
+        const r = b.getBoundingClientRect();                // un botón oculto mide 0 y no cuenta
+        return r.width && r.right > w.left && r.left < w.right && r.bottom > w.top - 6 && r.top < w.bottom + 6;
+      });
+      botonWa.classList.toggle('whatsapp-float--oculto', tapa);
+    };
+    window.addEventListener('scroll', revisarWa, { passive: true });
+    window.addEventListener('resize', revisarWa);
+    window.addEventListener('load', revisarWa);
+    revisarWa();
+    console.log('[whatsapp] ✔ Control de portada activo');
+  }
+
   // Año del pie de página: se actualiza solo cada 1° de enero
   const anioActual = document.getElementById('anioActual');
   if (anioActual) anioActual.textContent = new Date().getFullYear();
