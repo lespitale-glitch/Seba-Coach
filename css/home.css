@@ -416,9 +416,9 @@ a:hover .footer__logo-svg {
 }
 
 /* ====================================================
-   HERO — escena espacial en capas
+   HERO — foto, título y recorte en tres planos (quieto)
    --u   : unidad del texto (se agranda con la pantalla)
-   --s   : escala de la foto (la foto mide 854 x 1280)
+   --s   : escala de la foto (medidas de la foto sobre una base de 854 de ancho)
    --yc  : altura a la que queda el gorro del nadador
    La foto se acomoda sola para que el gorro tape siempre la palabra.
 ==================================================== */
@@ -435,24 +435,24 @@ a:hover .footer__logo-svg {
   height: 100svh;
   min-height: calc(var(--u) * 690);
   background: var(--color-bg);
-  touch-action: pan-y;
 }
-.hero__capa {
-  position: absolute;
+/* Foto: filas 215 a 1100 de la base de 854 x 1280 */
+.hero__foto, .hero__recorte { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.hero__foto {
+  z-index: 0;
   left: var(--x);
-  top: calc(var(--yc) - var(--s) * 587);
+  top: calc(var(--yc) - var(--s) * 372);
   width: calc(var(--s) * 854);
-  height: calc(var(--s) * 1280);
-  max-width: none;
-  transform: scale(1.05);
-  transform-origin: 56% 54%;
-  will-change: transform;
-  pointer-events: none;
-  user-select: none;
+  height: calc(var(--s) * 885);
 }
-.hero__capa--fondo   { z-index: 0; }
-.hero__capa--sombra  { z-index: 3; opacity: 0.75; }
-.hero__capa--nadador { z-index: 4; }
+/* Recorte: columnas 265 a 665, filas 560 a 720 de la misma base (calza justo sobre la foto) */
+.hero__recorte {
+  z-index: 4;
+  left: calc(var(--x) + var(--s) * 265);
+  top: calc(var(--yc) - var(--s) * 27);
+  width: calc(var(--s) * 400);
+  height: calc(var(--s) * 160);
+}
 
 .hero__velo { position: absolute; inset: 0; pointer-events: none; }
 .hero__velo--arriba {
@@ -494,7 +494,6 @@ a:hover .footer__logo-svg {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  will-change: transform;
 }
 .hero__frase-1, .hero__frase-2 { display: block; }
 .hero__frase-1 { font-size: calc(var(--u) * 28); margin-bottom: calc(var(--u) * 6); }
@@ -531,6 +530,7 @@ a:hover .footer__logo-svg {
     --s: max(calc((101.5vw - var(--mx) - var(--u) * 356) / 557), calc(103vw / 854));
     --x: min(-1.5vw, calc(var(--mx) + var(--u) * 356 - var(--s) * 297));
     min-height: 340px;
+    max-height: calc(var(--yc) + var(--s) * 510);
   }
   .hero__servicio { top: 96px; font-size: max(15px, calc(var(--u) * 21.5)); }
   .hero__frase { top: calc(var(--yc) - var(--u) * 203); }
@@ -540,8 +540,4 @@ a:hover .footer__logo-svg {
   .hero__velo--abajo {
     background: linear-gradient(180deg, transparent 66%, rgba(6,12,28,0.6) 86%, var(--color-bg) 100%);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__capa, .hero__frase { will-change: auto; }
 }

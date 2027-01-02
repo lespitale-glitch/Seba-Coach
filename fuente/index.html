@@ -380,9 +380,16 @@
          SECCIÓN 1 — HERO (CONEXIÓN PERFECTA)
     ========================================= -->
       <section class="hero" id="hero">
-        <!-- Escena en capas (de atrás hacia adelante): fondo → título → sombra → nadador.
-             main.js mueve cada capa distinto y eso da la profundidad. -->
-        <img class="hero__capa hero__capa--fondo" src="/img/hero-fondo.webp" width="854" height="1280" alt="" aria-hidden="true" fetchpriority="high" />
+        <!-- Tres planos quietos: foto → título → recorte de la cabeza y el hombro (tapa las letras) -->
+        <img
+          class="hero__foto"
+          src="/img/hero-nadador-1366.webp"
+          srcset="/img/hero-nadador-1366.webp 1366w, /img/hero-nadador-2562.webp 2562w"
+          sizes="(min-width: 900px) 108vw, 208vw"
+          width="2562" height="2655"
+          alt="Nadador entrenando crol en la pileta con traje de neoprene" data-i18n-alt="hero.alt"
+          fetchpriority="high"
+        />
         <div class="hero__velo hero__velo--arriba"></div>
 
         <h1 class="hero__title">
@@ -393,8 +400,7 @@
           </span>
         </h1>
 
-        <img class="hero__capa hero__capa--sombra" src="/img/hero-sombra.webp" width="854" height="1280" alt="" aria-hidden="true" />
-        <img class="hero__capa hero__capa--nadador" src="/img/hero-nadador.webp" width="854" height="1280" alt="Nadador entrenando crol en la pileta con traje de neoprene" data-i18n-alt="hero.alt" fetchpriority="high" />
+        <img class="hero__recorte" src="/img/hero-recorte.webp" width="1200" height="480" alt="" aria-hidden="true" />
         <div class="hero__velo hero__velo--abajo"></div>
 
         <a href="#servicios" class="btn btn--primary hero__cta"

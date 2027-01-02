@@ -555,52 +555,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (anioActual) anioActual.textContent = new Date().getFullYear();
 
   /* ================================================
-       HERO: escena espacial (cada capa se mueve distinto = profundidad)
-       Compu: sigue al mouse. Celular: se mueve sola y responde al dedo.
-    ================================================ */
-  const hero = document.getElementById('hero');
-  const capasHero = hero && [
-    // [elemento, cuánto se mueve (px), escala] — negativo = hacia el lado contrario (más cerca)
-    [hero.querySelector('.hero__capa--fondo'), 9, 1.05],
-    [hero.querySelector('.hero__frase'), 2.5, 1],
-    [hero.querySelector('.hero__capa--sombra'), -5, 1.05],
-    [hero.querySelector('.hero__capa--nadador'), -10, 1.05]
-  ];
-  if (capasHero && capasHero.some(([el]) => !el)) {
-    console.error('[hero] ✘ Falta una capa de la escena: revisar el HTML del hero');
-  } else if (capasHero && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    console.log('[hero] Escena quieta (el usuario pidió menos movimiento)');
-  } else if (capasHero) {
-    let metaX = 0, metaY = 0, x = 0, y = 0, ultimoToque = -Infinity, cuadro = 0;
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      metaX = ((e.clientX - r.left) / r.width - 0.5) * 2;    // de -1 a 1
-      metaY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      ultimoToque = performance.now();
-    }, { passive: true });
-
-    const mover = (ahora) => {
-      if (ahora - ultimoToque > 1800) {                      // nadie la toca: se mueve sola, despacio
-        metaX = Math.sin(ahora / 1900) * 0.85;
-        metaY = Math.cos(ahora / 2600) * 0.6;
-      }
-      x += (metaX - x) * 0.07;
-      y += (metaY - y) * 0.07;
-      const k = window.innerWidth >= 900 ? 1.7 : 1;
-      capasHero.forEach(([el, px, escala]) => {
-        el.style.transform = `translate3d(${(x * px * k).toFixed(2)}px, ${(y * px * 0.55 * k).toFixed(2)}px, 0) scale(${escala})`;
-      });
-      cuadro = requestAnimationFrame(mover);
-    };
-    // Solo trabaja mientras el hero está en pantalla (no gasta batería)
-    new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(cuadro);
-      if (e.isIntersecting) cuadro = requestAnimationFrame(mover);
-    }).observe(hero);
-    console.log('[hero] ✔ Escena espacial activa');
-  }
-
-  /* ================================================
        ANALYTICS: clics a WhatsApp (por plan o general)
     ================================================ */
   // Clics a "Dejá tu reseña" (Google)
